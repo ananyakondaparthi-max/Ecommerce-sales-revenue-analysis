@@ -1,0 +1,58 @@
+step,table,operation,rows_affected,note
+1,orders,load raw file,99441,olist_orders_dataset.csv
+2,customers,load raw file,99441,olist_customers_dataset.csv
+3,order_items,load raw file,112650,olist_order_items_dataset.csv
+4,order_payments,load raw file,103886,olist_order_payments_dataset.csv
+5,order_reviews,load raw file,99224,olist_order_reviews_dataset.csv
+6,products,load raw file,32951,olist_products_dataset.csv
+7,sellers,load raw file,3095,olist_sellers_dataset.csv
+8,geolocation,load raw file,1000163,olist_geolocation_dataset.csv
+9,translation,load raw file,71,product_category_name_translation.csv
+10,geolocation,zero-pad geolocation_zip_code_prefix to 5 characters (DQ-02),0,
+11,geolocation,remove fully duplicated rows (Decision 5),261831,"738,332 unique rows remain"
+12,geolocation,collapse to one row per zip prefix (Decision 5),719317,"19,015 zip prefixes; median lat/lng, most common city/state"
+13,translation,"add manual translations (Decisions 6, 8)",3,"pc_gamer, portateis_cozinha_e_preparadores_de_alimentos, unknown"
+14,products,rename 2 misspelled columns (DQ-03),0,column names only
+15,products,set missing category to 'unknown' (Decision 8),610,other 3 info columns left empty
+16,products,treat 0 g weight as missing (Decision 8),4,original kept in product_weight_g_original
+17,products,add English category name (Decision 6),32951,
+18,customers,zero-pad customer_zip_code_prefix to 5 characters (DQ-02),0,
+19,customers,add lat/lng from cleaned geolocation (DQ-05),99163,"278 rows with no match kept, coordinates empty"
+20,sellers,zero-pad seller_zip_code_prefix to 5 characters (DQ-02),0,
+21,sellers,add lat/lng from cleaned geolocation (DQ-05),3088,"7 rows with no match kept, coordinates empty"
+22,orders,convert order_purchase_timestamp to datetime (DQ-01),99441,non-empty values
+23,orders,convert order_approved_at to datetime (DQ-01),99281,non-empty values
+24,orders,convert order_delivered_carrier_date to datetime (DQ-01),97658,non-empty values
+25,orders,convert order_delivered_customer_date to datetime (DQ-01),96476,non-empty values
+26,orders,convert order_estimated_delivery_date to datetime (DQ-01),99441,non-empty values
+27,orders,add in_trend_window (Decision 1),99092,349 orders outside window kept
+28,orders,add is_revenue_order (Decision 2),98207,"excludes canceled, unavailable"
+29,orders,add flag_carrier_before_purchase (Decision 7),166,dates not changed
+30,orders,add flag_delivered_before_carrier (Decision 7),23,dates not changed
+31,orders,add flag_canceled_with_delivery (Decision 7),6,dates not changed
+32,orders,add flag_delivered_missing_approval (DQ-12),14,dates not changed
+33,orders,add flag_delivered_missing_carrier (DQ-12),2,dates not changed
+34,orders,add flag_delivered_missing_delivery (DQ-12),8,dates not changed
+35,orders,add exclude_from_delivery_stage (Decision 7),195,0 orders have more than one timeline flag
+36,order_items,convert shipping_limit_date to datetime (DQ-01),112650,non-empty values
+37,order_items,set shipping limit dates after 2018 to NaT (DQ-18),4,original kept in shipping_limit_date_original
+38,order_items,"items with 0 freight (kept, likely free shipping)",383,no change
+39,order_payments,flag zero-value payments (DQ-16),9,rows kept; exclude from payment-type counts
+40,order_payments,change 0 installments to 1 (DQ-17),2,original kept in payment_installments_original
+41,order_reviews,convert review_creation_date to datetime (DQ-01),99224,non-empty values
+42,order_reviews,convert review_answer_timestamp to datetime (DQ-01),99224,non-empty values
+43,order_reviews,add is_latest_review (Decision 4),98673,all review rows kept
+44,order_reviews,add flag_review_id_shared (Decision 4),1603,789 review IDs
+45,order_reviews,add flag_order_multiple_reviews (Decision 4),1098,547 orders
+46,orders,add has_items (DQ-10),775,"orders with no items, kept"
+47,orders,add has_payment (DQ-11),1,order kept
+48,orders,add payment_diff and payment_mismatch (DQ-19),98665,"over 232, under 17, none 98416; payment values unchanged"
+49,orders,write cleaned file,99441,data/processed/orders_clean.csv
+50,customers,write cleaned file,99441,data/processed/customers_clean.csv
+51,order_items,write cleaned file,112650,data/processed/order_items_clean.csv
+52,order_payments,write cleaned file,103886,data/processed/order_payments_clean.csv
+53,order_reviews,write cleaned file,99224,data/processed/order_reviews_clean.csv
+54,products,write cleaned file,32951,data/processed/products_clean.csv
+55,sellers,write cleaned file,3095,data/processed/sellers_clean.csv
+56,geolocation,write cleaned file,19015,data/processed/geolocation_clean.csv
+57,translation,write cleaned file,74,data/processed/category_translation_clean.csv

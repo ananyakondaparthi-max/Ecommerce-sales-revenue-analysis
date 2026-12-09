@@ -1,0 +1,36 @@
+# ---- Datasets (download from Kaggle; see README) ----
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ---- Environment variables / credentials ----
+.env
+.env.*
+!.env.example
+
+# ---- Python virtual environments ----
+venv/
+.venv/
+env/
+ENV/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Python cache ----
+__pycache__/
+*.py[cod]
+
+# ---- Temporary and OS files ----
+*.tmp
+*.temp
+*.bak
+*.log
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unfinished placeholders and scratch notebooks (kept locally, not published)
+archive/

@@ -1,0 +1,197 @@
+﻿Connected: MySQL 26.10.0 | database=olist_ecommerce | user=olist_app@127.0.0.1
+Run at 2026-12-09 23:36:32
+Last purchase, revenue orders: 2018-09-03 09:06:57 | last purchase, any order: 2018-10-17 17:30:18
+Observation cutoff (fixed): 2018-08-21 23:59:59
+
+=== D1. Revenue orders on the last 21 purchase dates (tail check)
+purchase_date  revenue_orders
+   2018-09-03               1
+   2018-08-29              11
+   2018-08-28              39
+   2018-08-27              66
+   2018-08-26              73
+   2018-08-25              69
+   2018-08-24              97
+   2018-08-23             142
+   2018-08-22             186
+   2018-08-21             239
+   2018-08-20             252
+   2018-08-19             204
+   2018-08-18             196
+   2018-08-17             254
+   2018-08-16             316
+   2018-08-15             283
+   2018-08-14             312
+   2018-08-13             287
+   2018-08-12             197
+   2018-08-11             186
+   2018-08-10             252
+(0.1 s)
+
+=== V. Validation of the customer base
+ ro_rows  customers  cust_orders cust_revenue  repeat_original  customers_with_genuine_return  customers_with_split_first_purchase  first_order_rows  orders_with_2plus_reviews
+   98207      94990        98207  13494400.74             2888                           2040                                  269             94990                        547
+(7.5 s)
+
+=== R1. Adjusted repeat purchase rate
+   def_key                                definition  repeat_customers  customers pct_customers repeat_revenue pct_revenue
+  original                  2+ purchases, any timing              2888      94990          3.04      750496.42        5.56
+      1day         2+ purchases at least 1 day apart              2040      94990          2.15      552295.07        4.09
+      7day        2+ purchases at least 7 days apart              1879      94990          1.98      502489.92        3.72
+consec1day sensitivity - a consecutive gap of 1+ day              2038      94990          2.15      548147.47        4.06
+(4.5 s)
+
+=== R2a. Fixed-window retention, overall
+ customers  eligible_90  returned_90  returned_any_90  eligible_180  returned_180  returned_any_180  pct_returned_90  pct_returned_any_90   ci95_90  pct_returned_180  pct_returned_any_180  ci95_180
+     94990        75912          973             1766         55138          1081              1725             1.28                 2.33 1.20-1.36              1.96                  3.13 1.85-2.08
+(4.6 s)
+
+=== R2b. Fixed-window retention by first-purchase quarter
+first_quarter  customers  eligible_90  returned_90  returned_any_90  eligible_180  returned_180  returned_any_180  pct_returned_90  pct_returned_any_90    ci95_90  pct_returned_180  pct_returned_any_180   ci95_180  pct_eligible_90  pct_eligible_180
+      2016-Q3          2            2            0                0             2             0                 0             0.00                 0.00 0.00-65.76              0.00                  0.00 0.00-65.76            100.0             100.0
+      2016-Q4        291          291            1                4           291             1                 4             0.34                 1.37  0.06-1.92              0.34                  1.37  0.06-1.92            100.0             100.0
+      2017-Q1       5013         5013           57              126          5013            88               157             1.14                 2.51  0.88-1.47              1.76                  3.13  1.43-2.16            100.0             100.0
+      2017-Q2       8968         8968          129              241          8968           201               311             1.44                 2.69  1.21-1.71              2.24                  3.47  1.95-2.57            100.0             100.0
+      2017-Q3      12027        12027          182              336         12027           282               431             1.51                 2.79  1.31-1.75              2.34                  3.58  2.09-2.63            100.0             100.0
+      2017-Q4      17021        17021          201              367         17021           293               457             1.18                 2.16  1.03-1.35              1.72                  2.68  1.54-1.93            100.0             100.0
+      2018-Q1      20239        20239          233              480         11816           216               365             1.15                 2.37  1.01-1.31              1.83                  3.09  1.60-2.09            100.0              58.4
+      2018-Q2      19204        12351          170              212             0             0                 0             1.38                 1.72  1.19-1.60               NaN                   NaN        n/a             64.3               0.0
+      2018-Q3      12225            0            0                0             0             0                 0              NaN                  NaN        n/a               NaN                   NaN        n/a              0.0               0.0
+(4.7 s)
+
+=== R2c. 90- vs 180-day retention, same 180-day-eligible customers
+ customers  eligible_90  returned_90  eligible_180  returned_180  pct_returned_90   ci95_90  pct_returned_180  ci95_180
+     94990        55138          712         55138          1081             1.29 1.20-1.39              1.96 1.85-2.08
+(4.6 s)
+
+=== Q3a. Retention by first-order delivery lateness
+ delivery_group  customers  eligible_90  returned_90  eligible_180  returned_180  pct_returned_90   ci95_90  pct_returned_180  ci95_180  diff_pp_90  diff_ci95_90  diff_pp_180 diff_ci95_180
+      1 on time      86945        68725          897         50703          1008             1.31 1.22-1.39              1.99 1.87-2.11        0.00     reference         0.00     reference
+2 late 1-3 days       1819         1526           14           923            17             0.92 0.55-1.53              1.84 1.15-2.93       -0.39 -0.87 to 0.10        -0.15 -1.02 to 0.73
+3 late 4-7 days       1747         1538           17           894            13             1.11 0.69-1.76              1.45 0.85-2.47       -0.20 -0.73 to 0.33        -0.53 -1.33 to 0.26
+ 4 late 8+ days       2782         2622           27          1502            26             1.03 0.71-1.49              1.73 1.18-2.52       -0.28 -0.67 to 0.12        -0.26 -0.93 to 0.41
+5 not delivered       1697         1501           18          1116            17             1.20 0.76-1.89              1.52 0.95-2.43       -0.11 -0.66 to 0.45        -0.46 -1.19 to 0.26
+(7.9 s)
+
+=== Q3b. Retention by first-order review score
+review_group  customers  eligible_90  returned_90  eligible_180  returned_180  pct_returned_90   ci95_90  pct_returned_180  ci95_180  diff_pp_90   diff_ci95_90  diff_pp_180  diff_ci95_180
+ 1 score 1-2      13121        11156          115          7669           127             1.03 0.86-1.24              1.66 1.39-1.97       -0.39 -0.61 to -0.17        -0.44 -0.76 to -0.11
+   2 score 3       7792         6480           71          4747            95             1.10 0.87-1.38              2.00 1.64-2.44       -0.33 -0.61 to -0.05        -0.09  -0.52 to 0.34
+   3 score 4      18461        14890          174         10886           197             1.17 1.01-1.35              1.81 1.58-2.08       -0.25 -0.46 to -0.05        -0.28  -0.58 to 0.01
+   4 score 5      54914        42781          609         31384           657             1.42 1.32-1.54              2.09 1.94-2.26        0.00      reference         0.00      reference
+ 5 no review        702          605            4           452             5             0.66 0.26-1.69              1.11 0.47-2.56       -0.76 -1.42 to -0.11        -0.99 -1.96 to -0.01
+(7.4 s)
+
+=== Q3c. Retention by first-order lateness x review
+        first_order_group  customers  eligible_90  returned_90  eligible_180  returned_180  pct_returned_90   ci95_90  pct_returned_180   ci95_180  diff_pp_90   diff_ci95_90  diff_pp_180  diff_ci95_180
+         late / no review        146          129            2            82             0             1.55 0.43-5.48              0.00  0.00-4.48        0.22  -1.91 to 2.36        -2.01 -2.14 to -1.89
+         late / score 1-2       3877         3574           28          2085            31             0.78 0.54-1.13              1.49  1.05-2.10       -0.55 -0.85 to -0.24        -0.53  -1.06 to 0.01
+         late / score 3-5       2325         1983           28          1152            25             1.41 0.98-2.03              2.17  1.47-3.18        0.08  -0.44 to 0.61         0.16  -0.70 to 1.01
+not delivered / no review         87           76            1            51             1             1.32 0.23-7.08              1.96 0.35-10.30       -0.01  -2.58 to 2.55        -0.05  -3.86 to 3.75
+not delivered / score 1-2       1228         1095           13           819            11             1.19 0.70-2.02              1.34  0.75-2.39       -0.14  -0.79 to 0.51        -0.67  -1.47 to 0.13
+not delivered / score 3-5        382          330            4           246             5             1.21 0.47-3.07              2.03  0.87-4.67       -0.12  -1.30 to 1.07         0.02  -1.75 to 1.79
+      on time / no review        469          400            1           319             4             0.25 0.04-1.40              1.25  0.49-3.18       -1.08 -1.58 to -0.58        -0.76  -1.99 to 0.47
+      on time / score 1-2       8016         6487           74          4765            85             1.14 0.91-1.43              1.78  1.44-2.20       -0.19  -0.46 to 0.09        -0.23  -0.63 to 0.17
+      on time / score 3-5      78460        61838          822         45619           919             1.33 1.24-1.42              2.01  1.89-2.15        0.00      reference         0.00      reference
+(8.1 s)
+
+=== C. Cutoff and eligibility checks (independent SQL)
+ elig90_independent  elig180_independent latest_first_elig90 latest_first_elig180 earliest_first_inelig90  returns90_after_cutoff  returns180_after_cutoff  revenue_orders_after_cutoff
+              75912                55138 2018-05-23 23:51:50  2018-02-22 23:51:23     2018-05-24 00:04:51                       0                        0                          684
+(6.7 s)
+
+=== V2. Duplicate and revenue reconciliation checks
+ distinct_customers_cust  distinct_customers_first_order  distinct_first_orders  distinct_customers_direct  revenue_orders_direct revenue_direct
+                   94990                           94990                  94990                      94990                  98207    13494400.74
+(11.2 s)
+
+=== S1. Same customers: 90 vs 180 days
+  Customers with the full 180-day window: 55,138
+  Returned within 90 days : 712 (1.29%, CI 1.20-1.39)
+  Returned within 180 days: 1,081 (1.96%, CI 1.85-2.08)
+  First genuine return in days 91-180: 369 (+0.67 pp; 34.1% of 180-day returners)
+
+=== S2. Headline comparisons (pooled groups; diff = group minus reference; Wald 95% CI)
+                     comparison             n_90 returned_90        rate_90  diff_pp_90        ci95_90           n_180 returned_180       rate_180  diff_pp_180       ci95_180
+          late (any) vs on time  5,686 vs 68,725   58 vs 897 1.02% vs 1.31%       -0.29 -0.56 to -0.01 3,319 vs 50,703  56 vs 1,008 1.69% vs 1.99%        -0.30  -0.76 to 0.15
+         score 1-2 vs score 4-5 11,156 vs 57,671  115 vs 783 1.03% vs 1.36%       -0.33 -0.54 to -0.12 7,669 vs 42,270   127 vs 854 1.66% vs 2.02%        -0.36 -0.68 to -0.05
+ on-time only: score 1-2 vs 3-5  6,487 vs 61,838   74 vs 822 1.14% vs 1.33%       -0.19  -0.46 to 0.09 4,765 vs 45,619    85 vs 919 1.78% vs 2.01%        -0.23  -0.63 to 0.17
+    late only: score 1-2 vs 3-5   3,574 vs 1,983    28 vs 28 0.78% vs 1.41%       -0.63 -1.22 to -0.03  2,085 vs 1,152     31 vs 25 1.49% vs 2.17%        -0.68  -1.67 to 0.31
+score 3-5 only: late vs on time  1,983 vs 61,838   28 vs 822 1.41% vs 1.33%        0.08  -0.44 to 0.61 1,152 vs 45,619    25 vs 919 2.17% vs 2.01%         0.16  -0.70 to 1.01
+
+=== CHECKS
+  PASS  revenue orders = 98,207
+  PASS  orders summed over customers = 98,207
+  PASS  customers = 94,990
+  PASS  revenue summed over customers = 13,494,400.74
+  PASS  first-order rows = customers (review join adds no rows)
+  PASS  R1 original repeat customers = 2,888
+  PASS  R1 original repeat revenue = 750,496.42
+  PASS  R1 7-day <= 1-day <= original
+  PASS  R1 consecutive-gap version <= span version
+  PASS  R1 1-day = customers with a purchase 1+ day after first
+  PASS  R2a covers all customers
+  PASS  R2a eligible_180 <= eligible_90
+  PASS  R2a 90d returned <= returned_any <= eligible
+  PASS  R2a 90d returned <= 1-day repeat customers
+  PASS  R2a 180d returned <= returned_any <= eligible
+  PASS  R2a 180d returned <= 1-day repeat customers
+  PASS  R2b customers adds up to R2a
+  PASS  R2b eligible_90 adds up to R2a
+  PASS  R2b returned_90 adds up to R2a
+  PASS  R2b eligible_180 adds up to R2a
+  PASS  R2b returned_180 adds up to R2a
+  PASS  R2b returned_any_90 adds up to R2a
+  PASS  R2b returned_any_180 adds up to R2a
+  PASS  Q3a customers adds up to R2a
+  PASS  Q3a eligible_90 adds up to R2a
+  PASS  Q3a returned_90 adds up to R2a
+  PASS  Q3a eligible_180 adds up to R2a
+  PASS  Q3a returned_180 adds up to R2a
+  PASS  Q3b customers adds up to R2a
+  PASS  Q3b eligible_90 adds up to R2a
+  PASS  Q3b returned_90 adds up to R2a
+  PASS  Q3b eligible_180 adds up to R2a
+  PASS  Q3b returned_180 adds up to R2a
+  PASS  Q3c customers adds up to R2a
+  PASS  Q3c eligible_90 adds up to R2a
+  PASS  Q3c returned_90 adds up to R2a
+  PASS  Q3c eligible_180 adds up to R2a
+  PASS  Q3c returned_180 adds up to R2a
+
+38 of 38 checks passed.
+
+=== CHECKS (Module 5 additions)
+  PASS  cutoff used = 2018-08-21 23:59:59
+  PASS  cutoff is before the last revenue purchase (tail excluded)
+  PASS  revenue orders after cutoff = 684 (matches D1)
+  PASS  eligible_90 = independent count
+  PASS  eligible_180 = independent count
+  PASS  latest eligible first purchase (90d) <= cutoff - 90 days
+  PASS  latest eligible first purchase (180d) <= cutoff - 180 days
+  PASS  earliest ineligible first purchase (90d) > cutoff - 90 days
+  PASS  no counted 90d return falls after the cutoff
+  PASS  no counted 180d return falls after the cutoff
+  PASS  eligible_90 below provisional run (77,568)
+  PASS  eligible_180 below provisional run (58,101)
+  PASS  R2c cohort = R2a 180-day eligible
+  PASS  R2c 180-day returns = R2a 180-day returns
+  PASS  R2c 90-day returns <= R2c 180-day returns
+  PASS  R2c 90-day returns <= R2a 90-day returns
+  PASS  distinct customers: base = first-order table = direct = 94,990
+  PASS  distinct first orders = 94,990 (exactly one per customer)
+  PASS  revenue orders, direct count = 98,207
+  PASS  revenue, direct SUM(order_items.price) = 13,494,400.74
+  PASS  R1 original unchanged = 2,888
+  PASS  R1 1day unchanged = 2,040
+  PASS  R1 7day unchanged = 1,879
+  PASS  R1 consec1day unchanged = 2,038
+  PASS  headline groups present: late (any) vs on time
+  PASS  headline groups present: score 1-2 vs score 4-5
+  PASS  headline groups present: on-time only: score 1-2 vs 3-5
+  PASS  headline groups present: late only: score 1-2 vs 3-5
+  PASS  headline groups present: score 3-5 only: late vs on time
+
+29 of 29 additional checks passed.
+
+OVERALL: ALL CHECKS PASSED
