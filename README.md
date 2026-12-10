@@ -3,11 +3,11 @@
 ![Python](https://img.shields.io/badge/Python-pandas%20%7C%20NumPy-3776AB?logo=python&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-database-4479A1?logo=mysql&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20project-F2C811?logo=powerbi&logoColor=black)
-![Status](https://img.shields.io/badge/status-dashboard%20in%20progress-orange)
+![Status](https://img.shields.io/badge/status-dashboard%20complete-brightgreen)
 
-End-to-end analysis of the Brazilian Olist marketplace: about 99,000 orders placed between 2016 and 2018. The project cleans and validates the raw data in Python, loads it into MySQL, and analyses revenue, customer retention, payments, geography and delivery, and RFM customer segments. The results feed a Power BI dashboard.
+End-to-end analysis of the Brazilian Olist marketplace: about 99,000 orders placed between 2016 and 2018. The project cleans and validates the raw data in Python, loads it into MySQL, and analyses revenue, customer retention, payments, geography and delivery, and RFM customer segments. The results are presented in an interactive four-page Power BI dashboard.
 
-> **Status:** Modules 1-8 are complete. Module 9 (Power BI dashboard) is in progress: the data preparation, data model, relationships and DAX measures are finished, and the report visuals are being built.
+> **Status:** Modules 1–9 are complete, including the Power BI dashboard, data preparation, data model, relationships, DAX measures and report visuals. Final report and documentation work remains.
 
 **Links:** [Dataset on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) · [Repository](https://github.com/ananyakondaparthi-max/Ecommerce-sales-revenue-analysis)
 
@@ -85,7 +85,7 @@ Each module uses the scope that suits its question, so the totals differ slightl
 | Python (pandas, NumPy) | Data inspection, cleaning, validation and analysis scripts |
 | Jupyter Notebook | Data inspection and cleaning notebooks |
 | MySQL and SQL | Relational database (`olist_ecommerce`), schema and KPI queries |
-| Power BI Desktop | Dashboard, saved as a Power BI Project (PBIP) |
+| Power BI Desktop | Interactive dashboard, saved as a Power BI Project (PBIP) |
 | Power Query (M) | Loading the dashboard tables |
 | DAX | Dashboard measures |
 | PowerShell | Script that generates report pages |
@@ -104,9 +104,15 @@ MySQL database: olist_ecommerce
    │  Modules 4-8: KPI queries and Python analysis scripts
    ▼
 Text results (reports/results/)
-   │  Module 9: build and validate dashboard tables
+   │  Module 9: prepare and validate dashboard tables
    ▼
-Dashboard CSVs (data/processed/powerbi/)  ──►  Power BI project (powerbi/pbip/)
+Dashboard CSVs (data/processed/powerbi/)
+   │
+   ▼
+Power BI project (powerbi/pbip/)
+   │
+   ▼
+Four-page interactive dashboard
 ```
 
 ## Project Structure
@@ -114,41 +120,52 @@ Dashboard CSVs (data/processed/powerbi/)  ──►  Power BI project (powerbi/p
 ```text
 Ecommerce-sales-revenue-analysis/
 ├── data/                         # data folders (CSV files are not committed)
-├── docs/                         # reserved for diagrams (currently empty)
+├── docs/                         # reserved for diagrams
 ├── notebooks/
 │   ├── 01_data_inspection.ipynb
 │   └── 02_data_cleaning.ipynb
 ├── powerbi/
 │   ├── pbip/                     # Power BI Project
 │   │   ├── ecommerce_sales_dashboard.pbip
-│   │   ├── ecommerce_sales_dashboard.Report/          # report pages (PBIR, JSON)
-│   │   └── ecommerce_sales_dashboard.SemanticModel/   # data model (TMDL)
-│   ├── screenshots/              # dashboard screenshots (pending)
-│   ├── build_visuals.ps1         # generates report pages and visuals
-│   ├── measures.dax              # DAX measure definitions
-│   ├── power_query.m             # Power Query load steps
-│   ├── olist_theme.json          # report themes
+│   │   ├── ecommerce_sales_dashboard.Report/
+│   │   └── ecommerce_sales_dashboard.SemanticModel/
+│   ├── screenshots/              # dashboard screenshots
+│   │   ├── 01_executive_overview.png
+│   │   ├── 02_sales_product_analysis.png
+│   │   ├── 03_customers_rfm.png
+│   │   └── 04_delivery_reviews.png
+│   ├── build_visuals.ps1
+│   ├── measures.dax
+│   ├── power_query.m
+│   ├── olist_theme.json
 │   └── olist_modern_theme.json
 ├── reports/
-│   ├── data_quality_report.md    # Module 1
-│   ├── data_dictionary.md        # Module 1
-│   ├── cleaning_report.md        # Module 2
-│   ├── cleaning_log.csv          # Module 2
-│   ├── figures/                  # reserved (currently empty)
-│   └── results/                  # text output of Modules 5-9
+│   ├── data_quality_report.md
+│   ├── data_dictionary.md
+│   ├── cleaning_report.md
+│   ├── cleaning_log.csv
+│   ├── figures/
+│   └── results/
 ├── sql/
 │   ├── 01_create_schema.sql
 │   └── 02_kpi_queries.sql
 ├── src/
-│   ├── clean_data.py             # Module 2
-│   ├── db_utils.py, load_to_mysql.py                         # Module 3
-│   ├── retention_analysis.py, retention_final.py             # Module 5
-│   ├── payment_profile.py, payment_followup.py, payment_analysis.py  # Module 6
-│   ├── geography_profile.py, geography_analysis.py           # Module 7
-│   ├── rfm_profile.py, rfm_analysis.py                       # Module 8
-│   ├── powerbi_prep.py           # Module 9
-│   └── run_analysis.py, customer_analysis.py
-├── .env.example                  # template for MySQL credentials
+│   ├── clean_data.py
+│   ├── db_utils.py
+│   ├── load_to_mysql.py
+│   ├── retention_analysis.py
+│   ├── retention_final.py
+│   ├── payment_profile.py
+│   ├── payment_followup.py
+│   ├── payment_analysis.py
+│   ├── geography_profile.py
+│   ├── geography_analysis.py
+│   ├── rfm_profile.py
+│   ├── rfm_analysis.py
+│   ├── powerbi_prep.py
+│   ├── run_analysis.py
+│   └── customer_analysis.py
+├── .env.example
 ├── requirements.txt
 └── README.md
 ```
@@ -165,7 +182,8 @@ Ecommerce-sales-revenue-analysis/
 | 6 | Payment Analysis | ✅ Complete | `reports/results/module6_*.txt` |
 | 7 | Geographic and Delivery Analysis | ✅ Complete | `reports/results/module7_*.txt` |
 | 8 | RFM Customer Segmentation | ✅ Complete | `reports/results/module8_*.txt` |
-| 9 | Power BI Dashboard | 🟡 In progress: model and measures done, visuals being built | `powerbi/`, `reports/results/module9_powerbi_validation.txt` |
+| 9 | Power BI Dashboard | ✅ Complete | `powerbi/pbip/`, `reports/results/module9_powerbi_validation.txt` |
+| 10 | Final Report and Documentation | 🟡 Pending | Final project documentation |
 
 ---
 
@@ -186,7 +204,7 @@ All figures come from the files in `reports/results/`. Findings about customer b
 | Late delivery rate (delivered orders) | 6.77% |
 | Median delivery time (delivered orders) | 10.2 days |
 
-\*Item revenue divided by the 98,199 orders that contain items. 8 revenue orders have no item records.
+*Item revenue divided by the 98,199 orders that contain items. 8 revenue orders have no item records.*
 
 - **Yearly revenue:** R$ 6.11M from 44,379 orders in 2017, and R$ 7.34M from 53,532 orders in 2018 (data ends in 2018).
 - **Categories:** 74 categories in total. The top three are health & beauty (9.31%), watches & gifts (8.88%) and bed, bath & table (7.68%). The top 10 categories make up 62.4% of revenue.
@@ -262,7 +280,7 @@ Each customer gets a score from 1 to 5 for Recency (R) and Monetary value (M), b
 
 ## Power BI Dashboard
 
-**Status: in progress.** The data preparation, data model, relationships and DAX measures are complete. The report visuals are being built.
+**Status: Completed.** The interactive Power BI dashboard contains four report pages. Data preparation, the star-schema model, relationships, DAX measures and report visuals are complete.
 
 ### Format
 
@@ -281,36 +299,50 @@ The dashboard is saved as a **Power BI Project (PBIP)**. The report is stored as
 | `dim_date` | 1,096 | Calendar |
 | `dim_state` | 27 | Brazilian states |
 
-### Pages
+### Dashboard pages
 
 | # | Page | Focus | Status |
 |---|---|---|---|
-| 1 | Executive Overview | Headline KPIs and trends | 🟡 In progress: KPI cards for Item Revenue, Orders, Customers and Average Order Value |
-| 2 | Products & Categories | Sales and product analysis | 🟡 In development |
-| 3 | Customers & RFM | Customer and RFM analysis | 🟡 In development |
-| 4 | Delivery & Reviews | Delivery times, late deliveries and review scores | 🟡 In development |
+| 1 | Executive Overview | Headline KPIs, revenue trends and overall business performance | ✅ Complete |
+| 2 | Sales & Product Analysis | Product categories, sales performance and freight | ✅ Complete |
+| 3 | Customers & RFM | Customer analysis, retention and RFM segments | ✅ Complete |
+| 4 | Delivery & Reviews | Delivery times, late deliveries and customer review scores | ✅ Complete |
 
 ### Screenshots
 
-*Pending. Screenshots will be added to `powerbi/screenshots/` when the dashboard is complete.*
+Dashboard screenshots are saved in `powerbi/screenshots/`:
+
+- `01_executive_overview.png`
+- `02_sales_product_analysis.png`
+- `03_customers_rfm.png`
+- `04_delivery_reviews.png`
+
+*Add the screenshot files to this folder and commit them to GitHub.*
 
 ---
 
 ## Installation
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/ananyakondaparthi-max/Ecommerce-sales-revenue-analysis.git
    cd Ecommerce-sales-revenue-analysis
    ```
+
 2. **Create and activate a virtual environment:**
+
    - Windows: `python -m venv venv`, then `venv\Scripts\activate`
    - macOS/Linux: `python3 -m venv venv`, then `source venv/bin/activate`
+
 3. **Install dependencies:**
+
    ```bash
    pip install -r requirements.txt
    ```
+
 4. **Download the data:** get the CSV files from [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and place them in `data/raw/`.
+
 5. **Set up MySQL:** create a MySQL user for the project. Copy `.env.example` to `.env` and enter that user's connection details. `.env` stays on your machine, so never commit it.
 
 ## Running the Project
@@ -339,15 +371,15 @@ Results are written to `reports/results/`.
 
 ## Skills Demonstrated
 
-- **Data cleaning and quality:** issues are flagged instead of rows being deleted, every decision is documented, and 117 automated validation checks pass
-- **Database work:** MySQL schema design and a Python-to-MySQL loading pipeline
-- **SQL and Python analysis:** KPIs, fixed-window retention, payment reconciliation and state-level comparisons
-- **Statistical reasoning:** 95% confidence intervals, sensitivity checks on definitions, and separating association from causation
-- **Customer analytics:** RFM scoring, segment design and value concentration
-- **Reconciliation:** every module's totals are checked against earlier modules and against independent SQL
-- **BI development:** star-schema model, DAX, Power Query, and a Power BI project in PBIP format under version control
+- **Data cleaning and quality:** issues are flagged instead of rows being deleted, every decision is documented, and 117 automated validation checks pass.
+- **Database work:** MySQL schema design and a Python-to-MySQL loading pipeline.
+- **SQL and Python analysis:** KPIs, fixed-window retention, payment reconciliation and state-level comparisons.
+- **Statistical reasoning:** 95% confidence intervals, sensitivity checks on definitions, and separating association from causation.
+- **Customer analytics:** RFM scoring, segment design and value concentration.
+- **Reconciliation:** every module's totals are checked against earlier modules and against independent SQL.
+- **BI development:** star-schema model, DAX, Power Query, and a Power BI project in PBIP format under version control.
 
 ## Author
 
-**Ananya Kondaparthi**
+**Ananya Kondaparthi**  
 GitHub: [@ananyakondaparthi-max](https://github.com/ananyakondaparthi-max)
