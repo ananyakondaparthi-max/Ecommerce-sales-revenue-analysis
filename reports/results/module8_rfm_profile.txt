@@ -1,0 +1,188 @@
+MODULE 8.0 - RFM PROFILE  (2026-12-10 13:49:10)
+Observation cutoff (same as Module 5): 2018-08-21 23:59:59 | occasion anchor: 24 hours
+
+== P0. Base: all revenue orders (Module 4 / Module 5 scope) ==
+Revenue orders 98,207 | customers 94,990 | items_total 13,494,400.74
+First purchase 2016-09-04 21:15:19 | last purchase 2018-09-03 09:06:57
+
+== P1. Data tail: revenue orders per purchase date (last 21 dates) ==
+            revenue_orders           in_scope
+2018-08-10             252                yes
+2018-08-11             186                yes
+2018-08-12             197                yes
+2018-08-13             287                yes
+2018-08-14             312                yes
+2018-08-15             283                yes
+2018-08-16             316                yes
+2018-08-17             254                yes
+2018-08-18             196                yes
+2018-08-19             204                yes
+2018-08-20             252                yes
+2018-08-21             239                yes
+2018-08-22             186  no (after cutoff)
+2018-08-23             142  no (after cutoff)
+2018-08-24              97  no (after cutoff)
+2018-08-25              69  no (after cutoff)
+2018-08-26              73  no (after cutoff)
+2018-08-27              66  no (after cutoff)
+2018-08-28              39  no (after cutoff)
+2018-08-29              11  no (after cutoff)
+2018-09-03               1  no (after cutoff)
+
+== P2. Scope bridge (Module 4/5 revenue orders -> RFM scope) ==
+                                   orders  items_total  customers_in_subset
+step                                                                       
+all revenue orders                  98207  13494400.74                94990
+minus: purchased after cutoff         684     76294.69                  681
+minus: no items, on/before cutoff       8         0.00                    8
+(info) no items, after cutoff           0         0.00                    0
+= IN SCOPE                          97515  13418106.05                94326
+Customers: all 94,990 | with an order on/before cutoff 94,333 | dropped (orders only after cutoff) 657 | dropped (only remaining order has no items) 7 | in scope 94,326
+Independent SQL (orders with order_items, on/before cutoff): orders 97,515 | customers 94,326 | SUM(price) 13,418,106.05
+
+== P3. Frequency definitions on ALL revenue orders (reproduces Module 5 R1) ==
+           distinct_orders  consecutive_24h  anchored_24h
+purchases                                                
+1                    92102            92952         92950
+2                     2652             1886          1887
+3                      188              122           123
+4                       29               16            16
+5+                      19               14            14
+Customers with 2+: distinct orders 2,888 | consecutive 24h 2,038 | anchored 24h 2,040
+
+== P4. In-scope customer measures ==
+Customers 94,326 | orders 97,515 | occasions 96,554 | orders merged into an earlier occasion 961 | item revenue 13,418,106.05
+-- P4a. Frequency (anchored occasions) and F score
+                   customers  pct_customers  revenue_pct
+F1 (1 occasion)        92310          97.86        95.92
+F2 (2 occasions)        1865           1.98         3.58
+F3 (3 occasions)         121           0.13         0.35
+F4 (4 occasions)          17           0.02         0.08
+F5 (5+ occasions)         13           0.01         0.07
+Repeat customers (F>=2): 2,016 | by distinct orders: 2,864
+-- P4b. Recency (days from last purchase to cutoff)
+           days
+quantile       
+0.00        0.0
+0.10       36.0
+0.25      109.0
+0.50      213.0
+0.75      341.0
+0.90      459.0
+1.00      716.0
+R score ranges (R5 = most recent):
+         customers  min  median  max  pct_customers
+r_score                                            
+1            18825  377   459.0  716          19.96
+2            18844  262   307.0  376          19.98
+3            19010  171   213.0  261          20.15
+4            18772   90   128.0  170          19.90
+5            18875    0    36.0   89          20.01
+-- P4c. Monetary (item price, no freight)
+          monetary
+quantile          
+0.00          0.85
+0.10         25.99
+0.25         47.90
+0.50         89.90
+0.75        155.00
+0.90        282.80
+0.99       1005.61
+1.00      13440.00
+M score ranges (M5 = highest spend):
+         customers     min  median       max  pct_customers
+m_score                                                    
+1            18567    0.85    25.9     39.89          19.68
+2            18990   39.90    52.8     69.89          20.13
+3            19093   69.90    89.8    109.90          20.24
+4            18860  109.95   139.0    179.90          19.99
+5            18816  179.91   284.8  13440.00          19.95
+Top 20% of customers by spend: 56.7% of revenue | repeat customers (F>=2): 4.1% of revenue | mean spend 142.25 | mean order value 137.60
+
+== P5. Purchases before January 2017 ==
+All revenue orders: 296 orders | 293 customers | 44,726.06
+In scope: customers whose purchases are all before 2017: 280 | their R scores: [1]
+
+== P6. PROVISIONAL segment sizes (rules from the approved plan; final in Module 8.1) ==
+                   customers     revenue  median_recency  avg_monetary  pct_customers  pct_revenue
+segment                                                                                           
+Champions               1063   294710.16            81.0        277.24           1.13         2.20
+Loyal Customers          387   104871.82           217.0        270.99           0.41         0.78
+At Risk                  566   147982.16           343.0        261.45           0.60         1.10
+New Customers          18299  2574000.55            36.0        140.66          19.40        19.18
+Promising              18285  2605917.57           128.0        142.52          19.38        19.42
+About to Sleep         18623  2450536.39           213.0        131.59          19.74        18.26
+Lapsed High-Value      14123  3952173.43           375.0        279.84          14.97        29.45
+Hibernating            22980  1287913.97           378.0         56.04          24.36         9.60
+
+== P7. Sensitivity: delivered orders only ==
+All delivered orders (Module 7 scope): 96,478 orders | 93,358 customers | 13,221,498.11
+                       customers  orders  item_revenue  repeat_F2plus
+scope                                                                
+revenue orders (main)      94326   97515   13418106.05           2016
+delivered only             92702   95797   13145543.31           1972
+Customers only in the main scope (no delivered order on/before cutoff): 1,624
+Customers in both scopes: 92,702. Share with the same score / segment:
+         same_pct
+r_score     99.47
+f_score     99.95
+m_score     99.94
+segment     99.58
+Segment (rows = main scope) vs segment (columns = delivered only):
+segment            Champions  Loyal Customers  At Risk  New Customers  Promising  About to Sleep  Lapsed High-Value  Hibernating
+segment                                                                                                                         
+Champions               1042                0        1             10          8               1                  0            1
+Loyal Customers            0              373        7              0          0               5                  0            2
+At Risk                    0                0      549              0          0               0                  6           11
+New Customers              0                0        0          18003        109               0                  0            0
+Promising                  0                0        0              0      17944               0                  0            0
+About to Sleep             0                0        0              0          0           18127                 93          124
+Lapsed High-Value          0                0        0              0          0               0              13775            8
+Hibernating                0                0        0              0          0               0                  0        22503
+
+== CHECKS ==
+  PASS  revenue orders = 98,207 (Module 4/5)
+  PASS  customers = 94,990 (Module 5)
+  PASS  items_total = 13,494,400.74 (Module 4/5)
+  PASS  one row per order_id
+  PASS  items_total = SUM(order_items.price) for every order with items
+  PASS  items_total is NULL exactly when an order has no order_items
+  PASS  orders after cutoff = 684 (Module 5)
+  PASS  items after cutoff = 76,294.69 (investigation)
+  PASS  customers with an order on/before cutoff = 94,333 (investigation)
+  PASS  revenue orders without items = 8 (Module 6 M1)
+  PASS  bridge: all - after cutoff - no-item (on/before) = in scope
+  PASS  bridge: items_total all - after cutoff = in scope
+  PASS  in-scope orders = independent SQL
+  PASS  in-scope customers = independent SQL
+  PASS  in-scope item revenue = independent SQL SUM(order_items.price)
+  PASS  distinct orders 2+ = 2,888 (Module 5 R1 original)
+  PASS  consecutive 24h 2+ = 2,038 (Module 5 R1 consec1day)
+  PASS  anchored 24h 2+ = 2,040 (Module 5 R1 1day)
+  PASS  anchored occasions >= consecutive occasions for every customer
+  PASS  anchored occasions <= distinct orders for every customer
+  PASS  one row per customer
+  PASS  orders summed over customers = in-scope orders
+  PASS  monetary summed over customers = in-scope item revenue
+  PASS  no missing recency, frequency or monetary
+  PASS  recency >= 0 and last purchase <= cutoff
+  PASS  monetary > 0 for every customer
+  PASS  all R, F, M scores between 1 and 5
+  PASS  tied recency values share one R score
+  PASS  tied monetary values share one M score
+  PASS  R score never falls as recency improves
+  PASS  rebuilding the customer table gives identical results
+  PASS  pre-2017 revenue orders = 296 (investigation)
+  PASS  pre-2017 customers = 293 (investigation)
+  PASS  customers with only pre-2017 purchases all have R = 1
+  PASS  segment counts add up to customers
+  PASS  delivered orders = 96,478 (Module 7)
+  PASS  delivered customers = 93,358 (Module 7)
+  PASS  delivered item revenue = 13,221,498.11 (Module 7)
+  PASS  delivered-only customers are a subset of the main scope
+  PASS  delivered-only orders = independent SQL
+  PASS  delivered-only customers = independent SQL
+  PASS  delivered-only item revenue = independent SQL
+
+42 of 42 checks passed.
+OVERALL: ALL CHECKS PASSED
