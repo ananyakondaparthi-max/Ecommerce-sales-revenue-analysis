@@ -1,0 +1,217 @@
+MODULE 7 - GEOGRAPHY ANALYSIS  (2026-12-10 13:03:00)
+Database: olist_ecommerce
+Tables: customers=customers, sellers=sellers, orders=orders, order_items=order_items, reviews=order_reviews
+
+== 0. Base (delivered orders) ==
+Orders: 96,478 | item lines: 110,197 | unique customers: 93,358
+Revenue (item price): 13,221,498.11 | freight: 2,198,275.64
+With valid delivery timing: 96,470 | with a review: 95,832 | with a distance: 95,998
+CHECK: revenue above should match delivered-order revenue in Module 4.
+National: AOV 137.04 | freight 16.6% of price | median 10.2 days | late 6.8% | avg score 4.16 | 1-2 stars 12.8%
+
+== 1. Revenue by customer state ==
+state  orders  customers  revenue  order_share_pct  rev_share_pct  cum_rev_pct
+   SP   40501      39156  5067633             42.0           38.3         38.3
+   RJ   12350      11917  1759651             12.8           13.3         51.6
+   MG   11354      11001  1552482             11.8           11.7         63.4
+   RS    5345       5168   728897              5.5            5.5         68.9
+   PR    4923       4769   666064              5.1            5.0         73.9
+   SC    3546       3449   507012              3.7            3.8         77.8
+   BA    3256       3158   493584              3.4            3.7         81.5
+   DF    2080       2019   296498              2.2            2.2         83.7
+   GO    1957       1895   282837              2.0            2.1         85.9
+   ES    1995       1928   268643              2.1            2.0         87.9
+   PE    1593       1551   251889              1.7            1.9         89.8
+   CE    1279       1258   219757              1.3            1.7         91.5
+   PA     946        922   174471              1.0            1.3         92.8
+   MT     886        856   152192              0.9            1.2         94.0
+   MA     717        700   117009              0.7            0.9         94.8
+   MS     701        681   115430              0.7            0.9         95.7
+   PB     517        504   112587              0.5            0.9         96.6
+   PI     476        464    84721              0.5            0.6         97.2
+   RN     474        464    82106              0.5            0.6         97.8
+   AL     397        387    78856              0.4            0.6         98.4
+   SE     335        329    56574              0.3            0.4         98.8
+   TO     274        267    48403              0.3            0.4         99.2
+   RO     243        231    45683              0.3            0.3         99.6
+   AM     145        140    22156              0.2            0.2         99.7
+   AC      80         76    15931              0.1            0.1         99.8
+   AP      67         66    13375              0.1            0.1         99.9
+   RR      41         40     7057              0.0            0.1        100.0
+Top 3 states: 63.4% of revenue | 7 states reach 80%
+SP: 38.3% of revenue vs 42.0% of orders
+(Customers summed over states = 93,396; the gap to the unique total is customers in 2+ states.)
+Not ranked in sections 2-5 (fewer than 100 orders): AC, AP, RR
+
+== 2. Order value and freight by state (ranked states, highest AOV first) ==
+state  orders    aov  items_per_order  freight_pct
+   PB     517 217.77             1.13         22.4
+   AL     397 198.63             1.08         19.4
+   RO     243 187.99             1.12         24.7
+   PA     946 184.43             1.11         21.5
+   PI     476 177.99             1.10         24.1
+   TO     274 176.65             1.13         24.0
+   RN     474 173.22             1.10         22.7
+   CE    1279 171.82             1.11         21.2
+   MT     886 171.77             1.17         19.1
+   SE     335 168.88             1.12         24.2
+   MS     701 164.66             1.16         16.4
+   MA     717 163.19             1.12         26.3
+   PE    1593 158.12             1.10         22.7
+   AM     145 152.80             1.12         24.5
+   BA    3256 151.59             1.13         19.8
+   GO    1957 144.53             1.16         18.2
+   SC    3546 142.98             1.16         17.4
+   DF    2080 142.55             1.13         16.7
+   RJ   12350 142.48             1.15         16.8
+   MG   11354 136.73             1.14         17.2
+   RS    5345 136.37             1.15         18.2
+   PR    4923 135.30             1.15         17.4
+   ES    1995 134.66             1.12         18.2
+   SP   40501 125.12             1.15         13.9
+Rank correlation, AOV vs freight %: 0.64
+
+== 3. Delivery by state (ranked states, most late first) ==
+state  orders  median_days  late_pct
+   AL     397         22.3      21.4
+   MA     717         19.2      17.4
+   SE     335         18.0      15.2
+   PI     476         16.3      13.9
+   CE    1279         18.2      13.8
+   BA    3256         16.9      12.2
+   RJ   12350         12.0      12.1
+   PA     946         21.1      11.2
+   ES    1995         13.6      10.7
+   PB     517         18.2      10.4
+   TO     274         15.9       9.9
+   MS     701         13.9       9.7
+   PE    1593         15.7       9.6
+   RN     474         16.1       9.3
+   SC    3546         13.0       8.2
+   GO    1957         13.9       6.5
+   RS    5345         13.2       6.1
+   MT     886         16.1       6.0
+   DF    2080         11.4       5.7
+   MG   11354         10.3       4.6
+   SP   40501          7.2       4.5
+   PR    4923         10.4       4.0
+   RO     243         17.6       2.9
+   AM     145         25.9       2.8
+Median days range: 7.2 to 25.9 | late % range: 2.8 to 21.4
+
+== 4. Review scores by state (ranked states, lowest score first) ==
+state  orders  avg_score  low_score_pct  late_pct  score_on_time  score_late
+   MA     717       3.83           19.9      17.4           4.17        2.18
+   AL     397       3.85           21.3      21.4           4.30        2.13
+   SE     335       3.91           18.9      15.2           4.25        1.94
+   PA     946       3.91           17.9      11.2           4.15        1.92
+   BA    3256       3.93           17.0      12.2           4.14        2.35
+   CE    1279       3.94           17.1      13.8           4.25        2.04
+   RJ   12350       3.97           18.3      12.1           4.24        1.91
+   PI     476       3.99           16.1      13.9           4.27        2.26
+   PB     517       4.08           14.8      10.4           4.27        2.37
+   ES    1995       4.08           13.8      10.7           4.26        2.51
+   PE    1593       4.08           14.8       9.6           4.30        2.03
+   GO    1957       4.11           13.2       6.5           4.24        2.20
+   DF    2080       4.13           13.2       5.7           4.26        1.97
+   SC    3546       4.13           13.0       8.2           4.29        2.35
+   MT     886       4.15           12.7       6.0           4.25        2.47
+   RN     474       4.15           13.0       9.3           4.39        1.77
+   TO     274       4.15           12.1       9.9           4.30        2.81
+   MS     701       4.16           13.3       9.7           4.36        2.29
+   RO     243       4.17           12.0       2.9           4.21        2.57
+   RS    5345       4.18           11.9       6.1           4.31        2.21
+   MG   11354       4.19           11.8       4.6           4.28        2.36
+   PR    4923       4.24           10.9       4.0           4.30        2.68
+   AM     145       4.24           13.2       2.8           4.31        2.00
+   SP   40501       4.25           10.7       4.5           4.32        2.55
+National avg score: on time 4.29 vs late 2.27
+Rank correlation across states: late % vs avg score -0.91 | median days vs avg score -0.55
+Score spread across states: all orders 0.41 vs on-time orders only 0.25 (a much smaller on-time spread means late delivery explains most of the gap)
+
+== 5a. Same-state vs different-state orders ==
+          route  orders  share_pct  median_km    aov  freight_pct  median_days  late_pct  avg_score
+different state   61651       63.9      659.7 147.01         18.3         12.8       8.1       4.10
+          mixed     247        0.3      489.2 196.83         20.7          6.1       0.4       2.91
+     same state   34580       35.8       96.5 118.83         12.9          6.6       4.5       4.27
+
+== 5b. By distance to seller (orders with valid coordinates) ==
+        band  orders    aov  freight_per_item  freight_pct  median_days  late_pct  avg_score
+    0-100 km   17792 113.33             11.73         11.8          5.1       4.5       4.28
+  100-500 km   36974 133.74             18.29         15.7          9.3       6.1       4.18
+ 500-1000 km   25840 136.76             21.06         17.7         12.1       7.1       4.11
+1000-2000 km    9766 171.46             29.19         19.3         15.3       9.5       4.05
+    2000+ km    5626 176.04             35.91         22.7         18.2      12.0       3.97
+Excluded (missing or out-of-Brazil coordinates): 480 orders
+
+== 5c. How much each state buys from its own sellers (ranked states) ==
+state  orders  median_days  freight_pct  same_state_pct
+   SP   40501          7.2         13.9            75.7
+   PR    4923         10.4         17.4            14.3
+   MG   11354         10.3         17.2            13.3
+   RJ   12350         12.0         16.8             7.6
+   SC    3546         13.0         17.4             7.2
+   RS    5345         13.2         18.2             5.4
+   RN     474         16.1         22.7             4.4
+   DF    2080         11.4         16.7             2.4
+   BA    3256         16.9         19.8             2.0
+   MA     717         19.2         26.3             2.0
+   GO    1957         13.9         18.2             1.6
+   PE    1593         15.7         22.7             1.4
+   CE    1279         18.2         21.2             0.7
+   MT     886         16.1         19.1             0.7
+   ES    1995         13.6         18.2             0.4
+   PI     476         16.3         24.1             0.2
+   PB     517         18.2         22.4             0.2
+   PA     946         21.1         21.5             0.0
+   MS     701         13.9         16.4             0.0
+   AL     397         22.3         19.4             0.0
+   SE     335         18.0         24.2             0.0
+   TO     274         15.9         24.0             0.0
+   RO     243         17.6         24.7             0.0
+   AM     145         25.9         24.5             0.0
+Rank correlation, same-state % vs median days: -0.74 | vs freight %: -0.58
+
+== 6. Cities (state + city; ranked with 100+ orders) ==
+Ranked cities: 134 | 66.5% of orders, 65.0% of revenue
+-- Top 15 by revenue
+state                  city  orders  revenue  rev_share_pct    aov  median_days  late_pct  avg_score
+   SP             sao paulo   15045  1859557           14.1 123.60          6.5       4.8       4.23
+   RJ        rio de janeiro    6601   955574            7.2 144.76         11.8      10.7       4.00
+   MG        belo horizonte    2697   346039            2.6 128.31          9.4       5.1       4.17
+   DF              brasilia    2071   295815            2.2 142.84         11.4       5.7       4.13
+   PR              curitiba    1489   205999            1.6 138.35          8.9       4.0       4.26
+   SP              campinas    1406   184658            1.4 131.34          8.1       8.5       4.15
+   RS          porto alegre    1342   182320            1.4 135.86         13.2      10.1       4.06
+   BA              salvador    1188   173273            1.3 145.85         17.2      14.6       3.80
+   SP             guarulhos    1144   139008            1.1 121.51          6.9       4.2       4.17
+   RJ               niteroi     825   115890            0.9 140.47         11.4      11.6       4.01
+   SP sao bernardo do campo     911   102514            0.8 112.53          6.3       5.4       4.33
+   SP                santos     700    98349            0.7 140.50          7.3       6.7       4.24
+   GO               goiania     660    96548            0.7 146.28         13.9       9.7       4.09
+   CE             fortaleza     618    93270            0.7 150.92         17.2      15.2       3.92
+   SP           santo andre     777    89381            0.7 115.03          6.4       2.7       4.32
+-- 10 most often late
+state               city  orders  median_days  late_pct  avg_score
+   AL             maceio     236         23.5      27.1       3.73
+   RJ        sao goncalo     385         14.9      21.6       3.77
+   RJ          cabo frio     113         15.1      21.2       3.75
+   RJ      nova friburgo     142         14.2      19.7       3.83
+   MA           sao luis     335         19.1      19.4       3.79
+   PI           teresina     271         17.7      18.8       3.91
+   RJ     rio das ostras     130         13.7      17.7       3.73
+   RJ sao joao de meriti     124         12.3      16.1       3.88
+   RJ              macae     228         12.8      15.8       3.70
+   RJ            resende     115         13.4      15.7       3.89
+-- 10 lowest review scores
+state           city  orders  late_pct  avg_score  low_score_pct
+   RJ          macae     228      15.8       3.70           23.6
+   RJ rio das ostras     130      17.7       3.73           24.8
+   AL         maceio     236      27.1       3.73           25.2
+   RJ      cabo frio     113      21.2       3.75           24.5
+   RJ    sao goncalo     385      21.6       3.77           23.5
+   MA       sao luis     335      19.4       3.79           20.5
+   BA       salvador    1188      14.6       3.80           20.4
+   RJ   belford roxo     104       6.7       3.81           19.6
+   SC       sao jose     167      13.8       3.82           23.6
+   RJ  nova friburgo     142      19.7       3.83           19.1
