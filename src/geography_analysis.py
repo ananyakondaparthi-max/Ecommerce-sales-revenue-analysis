@@ -1,4 +1,4 @@
-﻿"""Module 7: geography analysis (read-only).
+"""Module 7: geography analysis (read-only).
 
 Six questions about location, using delivered orders only:
   1. Where does revenue come from (by customer state)?
@@ -203,7 +203,7 @@ def main() -> None:
     say(f"Revenue (item price): {total_rev:,.2f} | freight: {orders['freight'].sum():,.2f}")
     say(f"With valid delivery timing: {n_timed:,} | with a review: {int(orders['review_score'].notna().sum()):,} "
         f"| with a distance: {int(orders['distance_km'].notna().sum()):,}")
-    say("CHECK: revenue above should match delivered-order revenue in Module 4.")
+    say("Scope: delivered orders only (needed for delivery time, late % and reviews). Module 4 revenue uses is_revenue_order, which also counts shipped/invoiced/processing orders, so it is about 2% higher.")
     say(f"National: AOV {nat['aov']:.2f} | freight {nat['freight_pct']:.1f}% of price | median {nat['median_days']:.1f} days "
         f"| late {nat['late_pct']:.1f}% | avg score {nat['avg_score']:.2f} | 1-2 stars {nat['low_score_pct']:.1f}%")
 
@@ -250,7 +250,7 @@ def main() -> None:
         f"| median days vs avg score {spearman(ranked['median_days'], ranked['avg_score']):.2f}")
     say(f"Score spread across states: all orders {sat['avg_score'].max() - sat['avg_score'].min():.2f} "
         f"vs on-time orders only {sat['score_on_time'].max() - sat['score_on_time'].min():.2f} "
-        f"(a much smaller on-time spread means late delivery explains most of the gap)")
+        f"(the share of the gap that disappears among on-time orders is roughly what late delivery explains)")
 
     # ---------- 5. routes and distance ----------
     say("\n== 5a. Same-state vs different-state orders ==")

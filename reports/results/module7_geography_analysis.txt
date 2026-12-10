@@ -1,4 +1,4 @@
-MODULE 7 - GEOGRAPHY ANALYSIS  (2026-12-10 13:03:00)
+MODULE 7 - GEOGRAPHY ANALYSIS  (2026-12-10 13:11:00)
 Database: olist_ecommerce
 Tables: customers=customers, sellers=sellers, orders=orders, order_items=order_items, reviews=order_reviews
 
@@ -6,7 +6,7 @@ Tables: customers=customers, sellers=sellers, orders=orders, order_items=order_i
 Orders: 96,478 | item lines: 110,197 | unique customers: 93,358
 Revenue (item price): 13,221,498.11 | freight: 2,198,275.64
 With valid delivery timing: 96,470 | with a review: 95,832 | with a distance: 95,998
-CHECK: revenue above should match delivered-order revenue in Module 4.
+Scope: delivered orders only (needed for delivery time, late % and reviews). Module 4 revenue uses is_revenue_order, which also counts shipped/invoiced/processing orders, so it is about 2% higher.
 National: AOV 137.04 | freight 16.6% of price | median 10.2 days | late 6.8% | avg score 4.16 | 1-2 stars 12.8%
 
 == 1. Revenue by customer state ==
@@ -127,7 +127,7 @@ state  orders  avg_score  low_score_pct  late_pct  score_on_time  score_late
    SP   40501       4.25           10.7       4.5           4.32        2.55
 National avg score: on time 4.29 vs late 2.27
 Rank correlation across states: late % vs avg score -0.91 | median days vs avg score -0.55
-Score spread across states: all orders 0.41 vs on-time orders only 0.25 (a much smaller on-time spread means late delivery explains most of the gap)
+Score spread across states: all orders 0.41 vs on-time orders only 0.25 (the share of the gap that disappears among on-time orders is roughly what late delivery explains)
 
 == 5a. Same-state vs different-state orders ==
           route  orders  share_pct  median_km    aov  freight_pct  median_days  late_pct  avg_score
