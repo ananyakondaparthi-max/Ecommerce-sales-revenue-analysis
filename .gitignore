@@ -34,3 +34,10 @@ desktop.ini
 
 # Unfinished placeholders and scratch notebooks (kept locally, not published)
 archive/
+
+# ---- Power BI (contain data or machine-specific settings) ----
+powerbi/**/*.pbix
+**/.pbi/cache.abf*
+**/.pbi/localSettings.json
+powerbi/pbip/_backup/
+*.pbix

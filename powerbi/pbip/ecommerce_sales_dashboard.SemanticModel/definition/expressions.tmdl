@@ -1,0 +1,78 @@
+expression orders_clean =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\orders_clean.csv"),[Delimiter=",", Columns=27, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_approved_at", type datetime}, {"order_delivered_carrier_date", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}, {"purchase_month", type date}, {"in_trend_window", type logical}, {"is_revenue_order", type logical}, {"flag_carrier_before_purchase", type logical}, {"flag_delivered_before_carrier", type logical}, {"flag_canceled_with_delivery", type logical}, {"flag_delivered_missing_approval", type logical}, {"flag_delivered_missing_carrier", type logical}, {"flag_delivered_missing_delivery", type logical}, {"exclude_from_delivery_stage", type logical}, {"n_items", Int64.Type}, {"items_total", type number}, {"freight_total", type number}, {"n_payments", Int64.Type}, {"payment_total", type number}, {"has_items", type logical}, {"has_payment", type logical}, {"payment_diff", type number}, {"payment_mismatch", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: aa5ac250-632c-428f-ae8f-c9723bfd7260
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression customers_clean =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\customers_clean.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", Int64.Type}, {"customer_city", type text}, {"customer_state", type text}, {"customer_lat", type number}, {"customer_lng", type number}, {"flag_geo_missing", type logical}})
+		in
+		    #"Changed Type"
+	lineageTag: e7802fe8-ff3d-461c-9116-997aa6ed7fcf
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression products_clean =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\products_clean.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_id", type text}, {"product_category_name", type text}, {"product_name_length", Int64.Type}, {"product_description_length", Int64.Type}, {"product_photos_qty", Int64.Type}, {"product_weight_g", Int64.Type}, {"product_length_cm", Int64.Type}, {"product_height_cm", Int64.Type}, {"product_width_cm", Int64.Type}, {"flag_category_missing", type logical}, {"product_weight_g_original", Int64.Type}, {"flag_weight_zero", type logical}, {"product_category_name_english", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: b5ab5af3-e2fa-4188-b985-bb6561023944
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression order_payments_clean =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\order_payments_clean.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"payment_sequential", Int64.Type}, {"payment_type", type text}, {"payment_installments", Int64.Type}, {"payment_value", type number}, {"flag_zero_value", type logical}, {"payment_installments_original", Int64.Type}, {"flag_installments_corrected", type logical}})
+		in
+		    #"Changed Type"
+	lineageTag: e2881ff5-e1f6-4408-80e8-edef731dba7d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression order_reviews_clean =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\order_reviews_clean.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"review_id", type text}, {"order_id", type text}, {"review_score", Int64.Type}, {"review_comment_title", type text}, {"review_comment_message", type text}, {"review_creation_date", type datetime}, {"review_answer_timestamp", type datetime}, {"is_latest_review", type logical}, {"flag_review_id_shared", type logical}, {"flag_order_multiple_reviews", type logical}})
+		in
+		    #"Changed Type"
+	lineageTag: 55f30330-fdc0-46f7-8244-7a4929483ab2
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression order_items_clean =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\order_items_clean.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"shipping_limit_date", type datetime}, {"price", type number}, {"freight_value", type number}, {"shipping_limit_date_original", type datetime}, {"flag_shipping_limit_invalid", type logical}})
+		in
+		    #"Changed Type"
+	lineageTag: f10b6f64-c3c7-44ca-822b-66debc9aa6b3
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+relationship 6f2567a0-a7bf-476b-9cfb-b05a63896487
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date
+	toColumn: LocalDateTable_031b0a73-dce1-484c-add7-2d3ac9ee70a8.Date
+
+relationship a1be1e33-f0d3-4589-b1c3-26aa58a431d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.month_start
+	toColumn: LocalDateTable_6de77c9d-ab46-4166-b511-15747b4994d8.Date
+
+relationship aedeaefa-3aa8-405f-b619-6487e480fda3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.year_month
+	toColumn: LocalDateTable_ecefa9da-b033-43a8-b859-d29841602765.Date
+
+relationship 18ddd878-f54f-4898-86bc-1e7678ef6720
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.first_purchase_date
+	toColumn: LocalDateTable_5f53f4fa-87de-41f3-8991-fa9a36c2e43b.Date
+
+relationship 8d6231f8-96ca-49c6-aec4-aceac2ec4f28
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.last_purchase_date
+	toColumn: LocalDateTable_a1073c1c-8848-4b08-8291-9cb5d1a22090.Date
+
+relationship dbd4fcd3-013f-4660-a79a-c1d13fb51cfb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.cohort_month
+	toColumn: LocalDateTable_f289f859-972c-47b9-bcc5-c98166a5260e.Date
+
+relationship 65662d5e-c9d7-4fdc-b823-fed1a2786beb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.purchase_ts
+	toColumn: LocalDateTable_29a32534-8db3-4f30-9541-24d80c7ac8e5.Date
+
+relationship 2e3138f8-2188-4a30-946c-fbe4942f8361
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_items.purchase_date
+	toColumn: LocalDateTable_658ff620-79ed-49d7-97ea-c0695d9f65f9.Date
+
+relationship AutoDetected_f594ba2d-20fa-4ec2-b033-864bfef28117
+	fromColumn: fact_order_items.order_id
+	toColumn: fact_orders.order_id
+
+relationship AutoDetected_f6208023-216a-4442-9258-d356753a80a2
+	fromColumn: fact_orders.customer_unique_id
+	toColumn: dim_customer.customer_unique_id
+
+relationship AutoDetected_b4578a0b-61f7-4ba5-9ca5-b86e80966cc2
+	isActive: false
+	fromColumn: fact_order_items.customer_unique_id
+	toColumn: dim_customer.customer_unique_id
+
+relationship 9da6750f-e571-3b35-0b00-8f53d643448e
+	fromColumn: fact_orders.purchase_date
+	toColumn: dim_date.date
+
+relationship AutoDetected_f2a52b6a-c346-40d6-b865-2f105b9928c1
+	fromColumn: fact_order_items.product_id
+	toColumn: dim_product.product_id
+
+relationship 54b6e4e2-3e7f-dd82-599e-49afb8b7857e
+	fromColumn: fact_orders.customer_state
+	toColumn: dim_state.state
+

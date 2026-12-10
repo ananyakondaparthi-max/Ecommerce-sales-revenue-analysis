@@ -1,0 +1,62 @@
+table dim_product
+	lineageTag: 1ed4f2dc-0487-49f2-a489-65e6780764e5
+
+	column product_id
+		dataType: string
+		lineageTag: 585295ad-45e9-40c2-a706-6cc692262ac4
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_label
+		dataType: string
+		lineageTag: 85d3c93c-f565-4e84-ac02-409f84e32fe0
+		summarizeBy: none
+		sourceColumn: product_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: ceb84a59-8582-488b-b27f-c6fd9ed9ca0f
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_pt
+		dataType: string
+		lineageTag: 7f943a9b-1e66-4f8e-a69c-76b2530308f3
+		summarizeBy: none
+		sourceColumn: category_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\powerbi\dim_product.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Headers, {}, each if _ = "" then null else _),
+				    Typed = Table.TransformColumnTypes(
+				        Blanks,
+				        {
+				            {"product_id", type text},
+				            {"product_label", type text},
+				            {"category", type text},
+				            {"category_pt", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

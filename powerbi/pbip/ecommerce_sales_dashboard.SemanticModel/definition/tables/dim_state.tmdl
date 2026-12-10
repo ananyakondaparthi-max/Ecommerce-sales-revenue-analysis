@@ -1,0 +1,62 @@
+table dim_state
+	lineageTag: 079abebf-f8ad-4578-905f-25bcc718ae9c
+
+	column state
+		dataType: string
+		lineageTag: 94ca80ef-6ce6-4fac-8fb5-6243eee14522
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: 977e2ec3-4c77-4f3a-a6c6-62fe2ccd02e3
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: cd8350b9-6bcb-4827-b863-4e4169823cc7
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_location
+		dataType: string
+		lineageTag: f11ec8c6-8ff3-4f2e-8065-a3f40764feba
+		summarizeBy: none
+		sourceColumn: map_location
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_state = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\powerbi\dim_state.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Headers, {}, each if _ = "" then null else _),
+				    Typed = Table.TransformColumnTypes(
+				        Blanks,
+				        {
+				            {"state", type text},
+				            {"state_name", type text},
+				            {"region", type text},
+				            {"map_location", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

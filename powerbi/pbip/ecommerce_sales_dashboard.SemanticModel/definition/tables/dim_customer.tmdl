@@ -1,0 +1,267 @@
+table dim_customer
+	lineageTag: 86b19f04-9d0a-4d78-a72c-14033fd3821b
+
+	measure 'Customer Count' = COUNTROWS ( dim_customer )
+		formatString: #,0
+		lineageTag: 1e1ac342-99bb-4b28-ba7f-c697f4e12b9b
+
+	measure 'Repeat Customers' = CALCULATE ( COUNTROWS ( dim_customer ), dim_customer[customer_type] = "Repeat" )
+		formatString: #,0
+		lineageTag: 5df802ae-992a-4483-a53c-8790298ad7ff
+
+	measure 'Repeat Customer Rate' = DIVIDE ( [Repeat Customers], [Customer Count] )
+		formatString: 0.0%
+		lineageTag: a011d133-1906-42b1-b81c-7177e7c685fe
+
+	measure 'Cohort Size' = COUNTROWS ( dim_customer )
+		formatString: #,0
+		lineageTag: 5de93a3a-b8b0-437f-9dfa-5f1f52d7ec48
+
+	measure 'Cohort Retention %' = DIVIDE ( [Customers], [Cohort Size] )
+		formatString: 0.0%
+		lineageTag: 01290820-f100-4906-abba-63b42004c0d9
+
+	measure 'RFM Customers' = CALCULATE ( COUNTROWS ( dim_customer ), dim_customer[in_rfm_scope] = 1 )
+		formatString: #,0
+		lineageTag: 30cfec15-19ec-4c0c-b36d-7c35ae93f995
+
+	measure 'RFM Revenue' = SUM ( dim_customer[rfm_monetary] )
+		formatString: R$ #,0
+		lineageTag: eaf17bbe-8506-4eb2-99b6-ba5e1bfad241
+
+	measure 'RFM Customer Share %' = DIVIDE ( [RFM Customers], CALCULATE ( [RFM Customers], REMOVEFILTERS ( dim_customer[rfm_segment], dim_customer[segment_order] ) ) )
+		formatString: 0.0%
+		lineageTag: 05c01aa2-a1dd-4164-a303-b7231fa3eb0c
+
+	measure 'RFM Revenue Share %' = DIVIDE ( [RFM Revenue], CALCULATE ( [RFM Revenue], REMOVEFILTERS ( dim_customer[rfm_segment], dim_customer[segment_order] ) ) )
+		formatString: 0.0%
+		lineageTag: 6abc77ed-7b6f-4127-8e9f-fe3fef054fcb
+
+	measure 'Avg Recency (days)' = AVERAGE ( dim_customer[rfm_recency_days] )
+		formatString: 0.00
+		lineageTag: fa3d5ee0-d27b-4e66-9ca8-09eec82da64d
+
+	measure 'Median Recency (days)' = MEDIAN ( dim_customer[rfm_recency_days] )
+		formatString: 0.00
+		lineageTag: 4c7efc8f-35e7-41d8-a9df-8fbd32239784
+
+	measure 'Avg Frequency' = AVERAGE ( dim_customer[rfm_occasions] )
+		formatString: 0.00
+		lineageTag: 418b1f3d-3896-44e1-b2f4-18bd0a91dd1e
+
+	measure 'Avg Monetary' = AVERAGE ( dim_customer[rfm_monetary] )
+		formatString: R$ #,0.00
+		lineageTag: dd8f87cf-dac5-4f5b-875a-b8c6eedff70e
+
+	measure 'Median Monetary' = MEDIAN ( dim_customer[rfm_monetary] )
+		formatString: R$ #,0.00
+		lineageTag: d0f09d49-b586-4995-b99f-4593ed007cb9
+
+	measure 'Avg Lifetime Spend' = AVERAGE ( dim_customer[lifetime_item_revenue] )
+		formatString: R$ #,0.00
+		lineageTag: 583c4860-b054-4772-9434-729963903d08
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 6f0a39a8-7394-492d-bc0b-f0485c3f1843
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 49503488-721c-4609-a685-5ca2198911d4
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f766e347-b3d5-4066-a10d-31fbca25ad18
+		summarizeBy: none
+		sourceColumn: first_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: 18ddd878-f54f-4898-86bc-1e7678ef6720
+			defaultHierarchy: LocalDateTable_5f53f4fa-87de-41f3-8991-fa9a36c2e43b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f74825e0-3fff-484b-bda4-bdb95cc3d5c5
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: 8d6231f8-96ca-49c6-aec4-aceac2ec4f28
+			defaultHierarchy: LocalDateTable_a1073c1c-8848-4b08-8291-9cb5d1a22090.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5f9e2c5d-66d6-4a9e-948c-7f213e485d0a
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation Variation
+			isDefault
+			relationship: dbd4fcd3-013f-4660-a79a-c1d13fb51cfb
+			defaultHierarchy: LocalDateTable_f289f859-972c-47b9-bcc5-c98166a5260e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orders_all
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f64e436-ffe4-4fca-922a-694b5aaf2f72
+		summarizeBy: sum
+		sourceColumn: orders_all
+
+		annotation SummarizationSetBy = Automatic
+
+	column occasions_all
+		dataType: int64
+		formatString: 0
+		lineageTag: 20871d0c-ed6a-4998-947b-9ecb6cb5a763
+		summarizeBy: sum
+		sourceColumn: occasions_all
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: 30fa459a-beac-4504-8e59-906107e3fdc9
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column lifetime_item_revenue
+		dataType: double
+		lineageTag: deedbfb6-4940-4fe8-a65e-f3000bc728c7
+		summarizeBy: sum
+		sourceColumn: lifetime_item_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column in_rfm_scope
+		dataType: int64
+		formatString: 0
+		lineageTag: 56d70326-5786-49b1-9a3d-f41a8505db31
+		summarizeBy: sum
+		sourceColumn: in_rfm_scope
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 518e3948-1149-4a61-b06a-f896f8576668
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 248c119d-08b1-41aa-a446-0d865536099b
+		summarizeBy: sum
+		sourceColumn: segment_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f8eefe-9f99-4b67-94d7-e8c42c14d694
+		summarizeBy: sum
+		sourceColumn: rfm_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: e0173114-9149-4c35-abae-49fee45000f8
+		summarizeBy: sum
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column f_score
+		dataType: int64
+		formatString: 0
+		lineageTag: fa566a18-8032-4a1b-9d46-cdee21285572
+		summarizeBy: sum
+		sourceColumn: f_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 9caefb17-db10-4f7e-810d-243e346c1159
+		summarizeBy: sum
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 43b4275b-b066-4cb8-864a-84e1fc5b93c2
+		summarizeBy: sum
+		sourceColumn: rfm_recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_occasions
+		dataType: int64
+		formatString: 0
+		lineageTag: ceb61c1b-de8f-4562-9e61-cd75f873fd1b
+		summarizeBy: sum
+		sourceColumn: rfm_occasions
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_monetary
+		dataType: double
+		lineageTag: 80c92278-d99b-4f8e-8804-8532678a0f7b
+		summarizeBy: sum
+		sourceColumn: rfm_monetary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\powerbi\dim_customer.csv"),[Delimiter=",", Columns=19, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_unique_id", type text}, {"customer_state", type text}, {"first_purchase_date", type date}, {"last_purchase_date", type date}, {"cohort_month", type date}, {"orders_all", Int64.Type}, {"occasions_all", Int64.Type}, {"customer_type", type text}, {"lifetime_item_revenue", type number}, {"in_rfm_scope", Int64.Type}, {"rfm_segment", type text}, {"segment_order", Int64.Type}, {"rfm_code", Int64.Type}, {"r_score", Int64.Type}, {"f_score", Int64.Type}, {"m_score", Int64.Type}, {"rfm_recency_days", Int64.Type}, {"rfm_occasions", Int64.Type}, {"rfm_monetary", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

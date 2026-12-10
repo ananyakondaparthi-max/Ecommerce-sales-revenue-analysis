@@ -1,0 +1,117 @@
+table dim_date
+	lineageTag: 27e47f16-da5c-462a-ad5a-912c300b897a
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4bbe5d46-aaee-4cd6-b5c9-f5bacb9de53b
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 6f2567a0-a7bf-476b-9cfb-b05a63896487
+			defaultHierarchy: LocalDateTable_031b0a73-dce1-484c-add7-2d3ac9ee70a8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: ce5dd4e9-1111-471b-a91b-2cae333d188e
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 36820f51-8ed7-4c5c-909d-cd33afcac749
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 25674b20-767f-40af-86fb-41c151ce3064
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: b0592d55-7551-42bc-b32c-859d83e95291
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e8149ca3-c760-4d15-a536-dc48a279d3f5
+		summarizeBy: none
+		sourceColumn: month_start
+
+		variation Variation
+			isDefault
+			relationship: a1be1e33-f0d3-4589-b1c3-26aa58a431d2
+			defaultHierarchy: LocalDateTable_6de77c9d-ab46-4166-b511-15747b4994d8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5c411dfc-11b3-4d8d-8620-6f02b02c3732
+		summarizeBy: none
+		sourceColumn: year_month
+
+		variation Variation
+			isDefault
+			relationship: aedeaefa-3aa8-405f-b619-6487e480fda3
+			defaultHierarchy: LocalDateTable_ecefa9da-b033-43a8-b859-d29841602765.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f77a85a5-fc2a-47eb-a950-a1f1e020825c
+		summarizeBy: sum
+		sourceColumn: year_month_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_analysis_window
+		dataType: int64
+		formatString: 0
+		lineageTag: af14ad0d-e496-422d-8c3f-735767f89a0c
+		summarizeBy: sum
+		sourceColumn: in_analysis_window
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\powerbi\dim_date.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_num", Int64.Type}, {"month_name", type text}, {"month_start", type date}, {"year_month", type date}, {"year_month_key", Int64.Type}, {"in_analysis_window", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

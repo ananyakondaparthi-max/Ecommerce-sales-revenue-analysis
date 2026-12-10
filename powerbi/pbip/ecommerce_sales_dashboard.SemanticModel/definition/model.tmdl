@@ -1,0 +1,33 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["orders_clean","order_items_clean","customers_clean","products_clean","order_payments_clean","order_reviews_clean","dim_date","dim_state","dim_product","dim_customer","fact_orders","fact_order_items"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_f7fa40cf-4725-4188-822f-66bf12425b0a
+ref table dim_date
+ref table LocalDateTable_031b0a73-dce1-484c-add7-2d3ac9ee70a8
+ref table LocalDateTable_6de77c9d-ab46-4166-b511-15747b4994d8
+ref table LocalDateTable_ecefa9da-b033-43a8-b859-d29841602765
+ref table dim_state
+ref table dim_product
+ref table dim_customer
+ref table LocalDateTable_5f53f4fa-87de-41f3-8991-fa9a36c2e43b
+ref table LocalDateTable_a1073c1c-8848-4b08-8291-9cb5d1a22090
+ref table LocalDateTable_f289f859-972c-47b9-bcc5-c98166a5260e
+ref table fact_orders
+ref table LocalDateTable_29a32534-8db3-4f30-9541-24d80c7ac8e5
+ref table fact_order_items
+ref table LocalDateTable_658ff620-79ed-49d7-97ea-c0695d9f65f9
+
+ref cultureInfo en-IN
+

@@ -1,0 +1,138 @@
+table fact_order_items
+	lineageTag: c244b67e-04ba-4d29-8be4-c6479bb78477
+
+	measure 'Items Sold' = COUNTROWS ( fact_order_items )
+		formatString: #,0
+		lineageTag: ff0ff914-065a-4b18-88dd-ac35b444ce60
+
+	measure 'Product Revenue' = SUM ( fact_order_items[price] )
+		formatString: R$ #,0
+		lineageTag: 8116089e-d3c6-484c-8683-32d5da6cf7fa
+
+	measure 'Product Freight' = SUM ( fact_order_items[freight_value] )
+		formatString: R$ #,0
+		lineageTag: 94a2f49b-36e4-46f5-a036-345bce22d03d
+
+	measure 'Product Freight %' = DIVIDE ( [Product Freight], [Product Revenue] )
+		formatString: 0.0%
+		lineageTag: e2486a88-4df9-4f54-8267-66cb46fc1158
+
+	measure 'Orders Containing' = DISTINCTCOUNT ( fact_order_items[order_id] )
+		formatString: #,0
+		lineageTag: 3ee8d463-461f-489a-9fa7-d67fd665a7a5
+
+	measure 'Avg Item Price' = AVERAGE ( fact_order_items[price] )
+		formatString: R$ #,0.00
+		lineageTag: 112c45ec-72fb-4ce5-821e-9aed2a0afcfa
+
+	measure 'Category Revenue Share %' = DIVIDE ( [Product Revenue], CALCULATE ( [Product Revenue], REMOVEFILTERS ( dim_product ) ) )
+		formatString: 0.0%
+		lineageTag: 3495885c-fb78-4843-a914-69243c268703
+
+	column line_key
+		dataType: string
+		lineageTag: c72f8343-9824-4c28-8b9d-c2aafca821d2
+		summarizeBy: none
+		sourceColumn: line_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: a959aa8a-4564-43fa-b28f-fcd51abc4417
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 84145ec9-22d7-4e77-aca5-4f8ec51d573a
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 9d599939-1007-4e6f-b9fb-6d90fad0f317
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 6d200f5c-fd49-4be4-ac11-167758d7e6a8
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: dbbdfa5b-03c8-4dc6-9a34-911058f83bc1
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: d1753efd-fcfb-4d26-bcb2-0b7340fc7320
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa1a81ee-3fa7-4425-a234-5b74e13c7767
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		variation Variation
+			isDefault
+			relationship: 2e3138f8-2188-4a30-946c-fbe4942f8361
+			defaultHierarchy: LocalDateTable_658ff620-79ed-49d7-97ea-c0695d9f65f9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column price
+		dataType: double
+		lineageTag: bc1db6ff-ea11-4e6a-a14d-4aeb80cdcc6e
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 334220ea-d506-4e93-bf28-b33d130fd09a
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anany\Documents\projects\ecommerce-sales-revenue-analysis\data\processed\powerbi\fact_order_items.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"line_key", type text}, {"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"customer_unique_id", type text}, {"customer_state", type text}, {"purchase_date", type date}, {"price", type number}, {"freight_value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

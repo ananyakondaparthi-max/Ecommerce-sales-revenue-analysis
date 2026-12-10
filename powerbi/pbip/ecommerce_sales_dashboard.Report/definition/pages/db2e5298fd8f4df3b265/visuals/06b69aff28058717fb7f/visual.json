@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "06b69aff28058717fb7f",
+  "position": {
+    "x": 1020,
+    "y": 70,
+    "z": 30000,
+    "height": 110,
+    "width": 238,
+    "tabOrder": 30000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Avg Review (Late)"
+                }
+              },
+              "queryRef": "fact_orders.Avg Review (Late)",
+              "nativeQueryRef": "Avg Review (Late)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

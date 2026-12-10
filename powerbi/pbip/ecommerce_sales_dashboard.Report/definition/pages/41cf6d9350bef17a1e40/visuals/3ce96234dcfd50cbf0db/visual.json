@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "3ce96234dcfd50cbf0db",
+  "position": {
+    "x": 959,
+    "y": 70,
+    "z": 14000,
+    "height": 110,
+    "width": 301,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_items"
+                    }
+                  },
+                  "Property": "Product Freight %"
+                }
+              },
+              "queryRef": "fact_order_items.Product Freight %",
+              "nativeQueryRef": "Product Freight %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

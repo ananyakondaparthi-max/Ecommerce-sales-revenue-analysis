@@ -1,0 +1,217 @@
+MODULE 9 - POWER BI DATA PREPARATION AND VALIDATION  (2026-12-10 14:24:25)
+Revenue = item price, no freight, revenue orders | RFM cutoff 2018-08-21 23:59:59 | trend window 2017-01-01 to 2018-08-31
+Category names from: products.product_category_name_english
+Products sold: 32,729 | not in products table: 0 | without category: 600
+
+== 1. Tables written to data/processed/powerbi/ ==
+  dim_date: 1,096 rows x 9 columns
+  dim_state: 27 rows x 4 columns
+  dim_product: 32,729 rows x 4 columns
+  dim_customer: 94,990 rows x 19 columns
+  fact_orders: 98,207 rows x 22 columns
+  fact_order_items: 112,101 rows x 10 columns
+Written: powerbi/power_query.m, powerbi/olist_theme.json
+
+== 2. Keys and relationships (on the CSVs Power BI will load) ==
+All relationship checks listed under CHECKS.
+
+== 3. Dashboard tables vs independent SQL ==
+                                     dashboard_csv          sql
+measure                                                        
+Revenue orders                            98207.00     98207.00
+Item revenue (orders)                  13494400.74  13494400.74
+Orders without items                          8.00         8.00
+Delivered orders                          96478.00     96478.00
+Customers (dim_customer)                  94990.00     94990.00
+Customers (distinct in fact_orders)       94990.00     94990.00
+Order items                              112101.00    112101.00
+Item revenue (items)                   13494400.74  13494400.74
+Freight (orders)                        2241126.29   2241126.29
+Freight (items)                         2241126.29   2241126.29
+      orders     revenue  sql_orders  sql_revenue
+yr                                               
+2016     296    44726.06         296     44726.06
+2017   44379  6108492.27       44379   6108492.27
+2018   53532  7341182.41       53532   7341182.41
+
+== 4. Agreement with earlier modules ==
+                                          dashboard_csv    reference
+measure                                                             
+Revenue orders (Module 8.1)                    98207.00     98207.00
+Orders without items (Module 8.0)                  8.00         8.00
+RFM-scope orders (Module 8.0)                  97515.00     97515.00
+RFM-scope revenue (Module 8.0)              13418106.05  13418106.05
+RFM customers (Module 8.1)                     94326.00     94326.00
+RFM monetary total (Module 8.1)             13418106.05  13418106.05
+Repeat customers, all data (Module 5 R1)        2040.00      2040.00
+Late delivery: 6.77% (Module 7: 6.8%) | avg review, delivered: 4.156 (Module 7: 4.16) | avg review, all revenue orders: 4.116
+
+== 5. Dashboard target values (no filters) - compare with the DAX validation query ==
+DAX returns percentages as fractions (0.0686 = 6.86%).
+  Orders                               98,207
+  Orders with Items                    98,199
+  Item Revenue                13,494,400.7400
+  Freight                      2,241,126.2900
+  AOV                                137.4189
+  Customers                            94,990
+  Customer Count                       94,990
+  New Customers                        94,990
+  Repeat Customers                      2,040
+  Repeat Customer Rate                 0.0215
+  Delivered Orders                     96,478
+  Late Delivery %                      0.0677
+  Avg Delivery Days                   12.5582
+  Avg Review Score                     4.1162
+  Avg Review (Delivered)               4.1559
+  Items Sold                          112,101
+  Product Revenue             13,494,400.7400
+  Product Freight              2,241,126.2900
+  RFM Customers                        94,326
+  RFM Revenue                 13,418,106.0500
+  RFM Scope Revenue           13,418,106.0500
+
+-- RFM segments
+                   order  customers     revenue  pct_rev
+rfm_segment                                             
+Champions              1       1063   294710.16     2.20
+Loyal Customers        2        387   104871.82     0.78
+At Risk                3        566   147982.16     1.10
+New Customers          4      18299  2574000.55    19.18
+Promising              5      18285  2605917.57    19.42
+About to Sleep         6      18623  2450536.39    18.26
+Lapsed High-Value      7       7266  2988516.69    22.27
+Hibernating            8      29837  2251570.71    16.78
+
+-- Top 10 categories (item revenue)
+                       items     revenue  pct_rev
+category                                         
+health beauty           9634  1255695.13     9.31
+watches gifts           5970  1198185.21     8.88
+bed bath table         11097  1035964.06     7.68
+sports leisure          8590   979740.92     7.26
+computers accessories   7781   904322.02     6.70
+furniture decor         8298   727465.05     5.39
+housewares              6915   626825.80     4.65
+cool stuff              3779   620770.49     4.60
+auto                    4204   586585.73     4.35
+garden tools            4328   481009.94     3.56
+Categories: 74
+
+-- Top 10 states (item revenue)
+                orders     revenue    freight  avg_review  late_pct  freight_pct
+customer_state                                                                  
+SP               41127  5163867.22  714264.84        4.21      4.49        13.83
+RJ               12698  1811623.42  304044.14        3.90     12.11        16.78
+MG               11496  1573508.20  269566.23        4.16      4.57        17.13
+RS                5417   742559.78  134730.81        4.15      6.08        18.14
+PR                4983   676883.06  117313.55        4.21      4.04        17.33
+SC                3600   518578.28   89445.42        4.10      8.21        17.25
+BA                3344   507108.83   99799.83        3.88     12.16        19.68
+DF                2121   300886.45   50440.76        4.09      5.67        16.76
+GO                1998   287870.46   52673.91        4.07      6.54        18.30
+ES                2018   273532.13   49548.90        4.05     10.73        18.11
+
+-- Orders and revenue by month (trend visuals use the analysis window)
+         orders     revenue  in_window
+m                                     
+2016-09       2      207.86      False
+2016-10     293    44507.30      False
+2016-12       1       10.90      False
+2017-01     787   120098.27       True
+2017-02    1718   244959.35       True
+2017-03    2617   368341.32       True
+2017-04    2377   353842.98       True
+2017-05    3640   503159.19       True
+2017-06    3205   429916.61       True
+2017-07    3946   492287.30       True
+2017-08    4272   568245.79       True
+2017-09    4227   621415.91       True
+2017-10    4547   660179.62       True
+2017-11    7423  1003862.14       True
+2017-12    5620   742183.79       True
+2018-01    7187   945456.29       True
+2018-02    6625   837895.43       True
+2018-03    7168   981051.06       True
+2018-04    6919   993592.98       True
+2018-05    6833   992871.75       True
+2018-06    6145   863265.53       True
+2018-07    6233   878044.27       True
+2018-08    6421   848860.10       True
+2018-09       1      145.00      False
+
+-- Payment patterns (orders)
+                       orders
+payment_pattern              
+credit card only        73407
+boleto only             19539
+credit card + voucher    2210
+voucher only             1535
+debit card only          1514
+other mix                   1
+no non-zero payment         1
+
+== CHECKS ==
+  PASS  revenue orders: one row per order_id
+  PASS  items_total is blank exactly when an order has no items
+  PASS  items_total = SUM(order_items.price) for every order with items
+  PASS  latest reviews: at most one per order
+  PASS  every order has a customer state
+  PASS  purchase_type agrees with 24-hour occasions (repeat customers identical)
+  PASS  rfm_customers.csv: one row per customer
+  PASS  every RFM customer exists in dim_customer
+  PASS  RFM customers = customers with in-scope orders
+  PASS  every state code recognised
+  PASS  products: one row per product_id (category join did not duplicate)
+  PASS  dim_date: date unique and never blank
+  PASS  dim_state: state unique and never blank
+  PASS  dim_product: product_id unique and never blank
+  PASS  dim_customer: customer_unique_id unique and never blank
+  PASS  fact_orders: order_id unique and never blank
+  PASS  fact_order_items: line_key unique and never blank
+  PASS  fact_orders[purchase_date] -> dim_date[date]: every value matches
+  PASS  fact_order_items[purchase_date] -> dim_date[date]: every value matches
+  PASS  fact_orders[customer_unique_id] -> dim_customer[customer_unique_id]: every value matches
+  PASS  fact_order_items[customer_unique_id] -> dim_customer[customer_unique_id]: every value matches
+  PASS  fact_orders[customer_state] -> dim_state[state]: every value matches
+  PASS  fact_order_items[customer_state] -> dim_state[state]: every value matches
+  PASS  fact_order_items[product_id] -> dim_product[product_id]: every value matches
+  PASS  fact_order_items[order_id] -> fact_orders[order_id]: every value matches
+  PASS  dim_date: continuous daily range
+  PASS  Revenue orders: CSV = SQL
+  PASS  Item revenue (orders): CSV = SQL
+  PASS  Orders without items: CSV = SQL
+  PASS  Delivered orders: CSV = SQL
+  PASS  Customers (dim_customer): CSV = SQL
+  PASS  Customers (distinct in fact_orders): CSV = SQL
+  PASS  Order items: CSV = SQL
+  PASS  Item revenue (items): CSV = SQL
+  PASS  Freight (orders): CSV = SQL
+  PASS  Freight (items): CSV = SQL
+  PASS  no double counting: order revenue = item revenue
+  PASS  no double counting: order freight = item freight
+  PASS  dim_customer lifetime revenue = item revenue
+  PASS  dim_customer orders = revenue orders
+  PASS  one first order per customer
+  PASS  orders and revenue by year: CSV = SQL
+  PASS  Revenue orders (Module 8.1) = 98,207
+  PASS  Orders without items (Module 8.0) = 8
+  PASS  RFM-scope orders (Module 8.0) = 97,515
+  PASS  RFM-scope revenue (Module 8.0) = 13,418,106.05
+  PASS  RFM customers (Module 8.1) = 94,326
+  PASS  RFM monetary total (Module 8.1) = 13,418,106.05
+  PASS  Repeat customers, all data (Module 5 R1) = 2,040
+  PASS  segment Champions = 1,063 (Module 8.1)
+  PASS  segment Loyal Customers = 387 (Module 8.1)
+  PASS  segment At Risk = 566 (Module 8.1)
+  PASS  segment New Customers = 18,299 (Module 8.1)
+  PASS  segment Promising = 18,285 (Module 8.1)
+  PASS  segment About to Sleep = 18,623 (Module 8.1)
+  PASS  segment Lapsed High-Value = 7,266 (Module 8.1)
+  PASS  segment Hibernating = 29,837 (Module 8.1)
+
+== REFERENCE COMPARISONS (definitions may differ; not counted as failures) ==
+  MATCH  late delivery % rounds to Module 7's 6.8%
+  MATCH  avg review (delivered) rounds to Module 7's 4.16
+
+57 of 57 checks passed.
+OVERALL: ALL CHECKS PASSED
