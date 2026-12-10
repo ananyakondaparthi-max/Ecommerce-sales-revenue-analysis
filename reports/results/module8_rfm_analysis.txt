@@ -1,0 +1,370 @@
+MODULE 8.1 - RFM SEGMENTATION  (2026-12-10 14:10:22)
+Cutoff 2018-08-21 23:59:59 | backtest snapshot 2018-02-22 23:59:59 (180 days earlier) | occasions anchored at 24 hours
+
+== 1. Scope (Module 8.0 methodology) ==
+Revenue orders loaded 98,207 | after cutoff 684 | without items 8
+In scope: customers 94,326 | orders 97,515 | occasions 96,554 | item revenue 13,418,106.05
+
+== 2. Reconciliation 1: repeat customers, Module 5 R1 (all data) -> RFM scope ==
+                                                repeat_customers
+all revenue orders (Module 5 R1 '1day')                     2040
+minus: 2nd occasion only after the cutoff                    -23
+minus: an occasion made only of no-item orders                -1
+= RFM scope (F>=2)                                          2016
+Customers who lose repeat status:
+                 reason  orders_all  orders_after_cutoff  no_item_orders  occasions_all  occasions_scope  in_scope
+customer                                                                                                          
+083ce299   after cutoff           2                    1               0              2                1      True
+1041688b   after cutoff           2                    1               0              2                1      True
+2be5dce8   after cutoff           2                    1               0              2                1      True
+35c62cb2   after cutoff           2                    1               0              2                1      True
+3d4f12de   after cutoff           2                    1               0              2                1      True
+41d57ab8   after cutoff           2                    1               0              2                1      True
+4d7b6c39   after cutoff           2                    1               0              2                1      True
+52b8fc42   after cutoff           2                    1               0              2                1      True
+54eb0102   after cutoff           2                    1               0              2                1      True
+63adc4de   after cutoff           2                    1               0              2                1      True
+683459ca   after cutoff           2                    1               0              2                1      True
+853254c3   after cutoff           2                    1               0              2                1      True
+91352e06   after cutoff           2                    1               0              2                1      True
+a1c61f85   after cutoff           2                    1               0              2                1      True
+a53c5bbb   after cutoff           2                    1               0              2                1      True
+ad7fda75   after cutoff           2                    1               0              2                1      True
+d08c2930   after cutoff           2                    1               0              2                1      True
+d44f553a   after cutoff           2                    1               0              2                1      True
+d8f3c4f4   after cutoff           2                    1               0              2                1      True
+e4951b10   after cutoff           2                    1               0              2                1      True
+fb7e29c6   after cutoff           2                    2               0              2                0     False
+ff22e309   after cutoff           2                    2               0              2                0     False
+9cc5a07f   after cutoff           4                    1               0              2                1      True
+10d5890e  no-item order           2                    0               1              2                1      True
+Customers with orders on both sides of the cutoff: 24
+
+== 3. Reconciliation 2: customers whose purchases are all before 2017 ==
+Revenue orders without items:
+          customer    status   purchased  other_in_scope_orders  customer_in_scope
+order                                                                             
+2ce96831  6a2da481  invoiced  2016-10-05                      0              False
+35de4050  10d5890e   created  2017-12-05                      1               True
+7a4df5d8  355862aa   created  2017-11-25                      0              False
+90ab3e7d  161e5b2b   created  2017-11-06                      0              False
+a68ce168  f15a952d   shipped  2016-10-05                      0              False
+b5359909  55fbb57f   created  2017-12-05                      0              False
+dba5062f  2e015e68   created  2018-02-09                      0              False
+e04f1da1  88861154  invoiced  2016-10-05                      0              False
+                                                customers
+pre-2017 only, all revenue orders                     283
+minus: dropped from scope                              -3
+plus: pre-2017 only after later orders removed          0
+= pre-2017 only, RFM scope                            280
+Customers affected:
+           change  in_scope  orders_all  no_item_orders  orders_after_cutoff last_purchase_all
+customer                                                                                      
+6a2da481  dropped     False           1               1                    0        2016-10-05
+88861154  dropped     False           1               1                    0        2016-10-05
+f15a952d  dropped     False           1               1                    0        2016-10-05
+
+== 4. Final segments ==
+                             rule  customers                                      action
+segment                                                                                 
+Champions              F>=2, R4-5       1063            Rewards, referrals, early access
+Loyal Customers          F>=2, R3        387                Personalised recommendations
+At Risk                F>=2, R1-2        566  Win-back campaign for lapsed repeat buyers
+New Customers              F1, R5      18299      Onboarding; push toward a second order
+Promising                  F1, R4      18285                   Second-purchase incentive
+About to Sleep             F1, R3      18623                           Low-cost reminder
+Lapsed High-Value    F1, R1-2, M5       7266        Targeted, category-specific win-back
+Hibernating        F1, R1-2, M1-4      29837        Low priority; generic campaigns only
+Moved from provisional Lapsed High-Value (M4) to Hibernating: 6,857
+
+== 5. Segment profiles (recency days, occasions, orders, item spend) ==
+                   customers  pct_cust      revenue  pct_rev  rec_mean  rec_med  occ_mean  occ_med  ord_mean  mon_mean  mon_med     aov  rev_index
+Champions               1063      1.13    294710.16     2.20     81.21     81.0      2.14      2.0      2.17    277.24   198.90  127.69       1.95
+Loyal Customers          387      0.41    104871.82     0.78    216.24    217.0      2.09      2.0      2.13    270.99   203.90  127.43       1.90
+At Risk                  566      0.60    147982.16     1.10    360.10    343.0      2.06      2.0      2.11    261.45   189.80  123.63       1.84
+New Customers          18299     19.40   2574000.55    19.18     40.08     36.0      1.00      1.0      1.00    140.66    88.50  140.11       0.99
+Promising              18285     19.38   2605917.57    19.42    129.54    128.0      1.00      1.0      1.01    142.52    89.90  141.78       1.00
+About to Sleep         18623     19.74   2450536.39    18.26    213.66    213.0      1.00      1.0      1.01    131.59    87.85  129.93       0.93
+Lapsed High-Value       7266      7.70   2988516.69    22.27    390.98    377.5      1.00      1.0      1.02    411.30   285.50  401.36       2.89
+Hibernating            29837     31.63   2251570.71    16.78    388.38    377.0      1.00      1.0      1.01     75.46    66.20   74.73       0.53
+ALL                    94326    100.00  13418106.05   100.00    232.00    213.0      1.02      1.0      1.03    142.25    89.90  137.60       1.00
+rev_index = % of revenue / % of customers (1.0 = average)
+-- Repeat vs one-time
+               customers  pct_cust  pct_rev  mon_mean     aov
+one-time (F1)      92310     97.86    95.92    139.43  138.12
+repeat (F>=2)       2016      2.14     4.08    271.61  126.52
+
+== 6. Value concentration ==
+         pct_revenue
+top 1%         11.45
+top 5%         29.15
+top 10%        41.14
+top 20%        56.67
+top 50%        83.34
+-- One-time customers: count by R (rows) x M (columns)
+m_score     1     2     3     4     5
+r_score                              
+5        3728  3658  3622  3820  3471
+4        3547  3567  3725  3924  3522
+3        3840  3630  3916  3785  3452
+2        3527  4052  3789  3516  3604
+1        3887  3943  3782  3341  3662
+-- One-time customers: % of total revenue by R x M
+m_score     1     2     3     4      5
+r_score                               
+5        0.71  1.46  2.38  3.97  10.67
+4        0.68  1.41  2.45  4.10  10.79
+3        0.72  1.43  2.58  3.98   9.55
+2        0.67  1.61  2.50  3.69  11.17
+1        0.73  1.58  2.51  3.49  11.11
+
+== 7. Main scope vs delivered-only (delivered orders only, R and M re-scored) ==
+                         main  delivered_only
+orders               97515.00        95797.00
+customers            94326.00        92702.00
+repeat customers      2016.00         1972.00
+item revenue      13418106.05     13145543.31
+                    main  delivered  main_pct  deliv_pct  diff_pp  main_pct_rev  deliv_pct_rev
+Champions           1063       1042      1.13       1.12    -0.00          2.20           2.20
+Loyal Customers      387        373      0.41       0.40    -0.01          0.78           0.78
+At Risk              566        557      0.60       0.60     0.00          1.10           1.11
+New Customers      18299      18013     19.40      19.43     0.03         19.18          19.22
+Promising          18285      18061     19.38      19.48     0.10         19.42          19.53
+About to Sleep     18623      18133     19.74      19.56    -0.18         18.26          18.08
+Lapsed High-Value   7266       7110      7.70       7.67    -0.03         22.27          22.19
+Hibernating        29837      29413     31.63      31.73     0.10         16.78          16.90
+-- Movement: main segment (rows) -> delivered-only segment (columns)
+segment              CH   LO   AR     NC     PR     AS    LH     HI  (no delivered order)
+segment                                                                                  
+Champions          1042    0    1     10      8      1     0      1                     0
+Loyal Customers       0  373    7      0      0      5     0      2                     0
+At Risk               0    0  549      0      0      0     1     16                     0
+New Customers         0    0    0  18003    109      0     0      0                   187
+Promising             0    0    0      0  17944      0     0      0                   341
+About to Sleep        0    0    0      0      0  18127    45    172                   279
+Lapsed High-Value     0    0    0      0      0      0  7064      5                   197
+Hibernating           0    0    0      0      0      0     0  29217                   620
+Customers with no delivered order: 1,624 | same segment in both: 99.6% of delivered-only customers
+-- Delivered-only profiles
+                   customers  pct_cust      revenue  pct_rev  rec_mean  rec_med  occ_mean  occ_med  ord_mean  mon_mean  mon_med     aov  rev_index
+Champions               1042      1.12    288650.15     2.20     81.16     81.0      2.13      2.0      2.17    277.02   197.38  127.83       1.95
+Loyal Customers          373      0.40    101990.00     0.78    215.38    216.0      2.09      2.0      2.13    273.43   206.80  128.45       1.93
+At Risk                  557      0.60    146028.75     1.11    357.94    341.0      2.06      2.0      2.11    262.17   189.80  123.96       1.85
+New Customers          18013     19.43   2527152.31    19.22     39.83     36.0      1.00      1.0      1.00    140.30    88.30  139.75       0.99
+Promising              18061     19.48   2567327.51    19.53    129.20    128.0      1.00      1.0      1.01    142.15    89.90  141.43       1.00
+About to Sleep         18133     19.56   2376931.23    18.08    213.02    212.0      1.00      1.0      1.01    131.08    86.99  129.43       0.92
+Lapsed High-Value       7110      7.67   2916341.66    22.19    389.16    376.0      1.00      1.0      1.02    410.17   284.90  400.71       2.89
+Hibernating            29413     31.73   2221121.70    16.90    387.06    376.0      1.00      1.0      1.01     75.51    66.87   74.81       0.53
+ALL                    92702    100.00  13145543.31   100.00    231.17    212.0      1.02      1.0      1.03    141.80    89.80  137.22       1.00
+
+== 8. Module 7 comparison: last in-scope order (association only) ==
+                   customers  delivered_pct  late_pct  reviewed_pct  avg_review  low_review_pct
+Champions               1063          99.62      5.10         99.34        4.34            9.38
+Loyal Customers          387          99.22      8.59         97.93        4.06           14.78
+At Risk                  566          98.76      5.55         99.65        4.34           10.11
+New Customers          18299          98.97      3.61         99.49        4.28           10.43
+Promising              18285          98.14      9.98         99.29        4.04           15.71
+About to Sleep         18623          98.48      9.78         99.12        3.97           17.23
+Lapsed High-Value       7266          97.23      6.16         99.05        4.06           15.78
+Hibernating            29837          97.90      5.35         99.23        4.14           12.75
+ALL                    94326          98.25      6.86         99.26        4.11           13.94
+(Module 7 reference, delivered orders, no cutoff: late 6.8% | avg score 4.16)
+-- Segment mix in the 10 largest states (% of each state's customers)
+segment  customers    CH    LO    AR     NC     PR     AS    LH     HI  pct_M5  mon_mean
+state                                                                                   
+SP           39288  1.27  0.42  0.58  21.24  20.44  19.37  6.46  30.22   17.85    130.18
+RJ           12178  1.23  0.51  0.67  17.30  18.25  19.94  8.65  33.45   20.89    148.14
+MG           11065  1.02  0.47  0.56  18.14  19.36  20.06  7.54  32.85   19.43    141.54
+RS            5216  1.15  0.35  0.65  17.24  18.65  19.00  8.28  34.68   20.90    141.97
+PR            4794  1.11  0.27  0.58  19.29  19.59  20.05  7.20  31.91   19.21    140.46
+SC            3488  0.86  0.49  0.66  17.03  18.38  21.33  8.06  33.20   21.04    148.25
+BA            3242  1.05  0.25  0.59  19.25  19.09  18.91  9.16  31.71   22.30    156.35
+DF            2044  0.73  0.44  0.54  21.97  19.28  20.45  7.00  29.60   20.11    146.26
+ES            1944  0.87  0.36  1.03  17.95  18.98  19.70  8.23  32.87   19.70    139.74
+GO            1928  1.35  0.21  0.67  16.96  19.14  21.47  9.44  30.76   21.89    149.31
+Legend: CH = Champions, LO = Loyal Customers, AR = At Risk, NC = New Customers, PR = Promising, AS = About to Sleep, LH = Lapsed High-Value, HI = Hibernating
+
+== 9. Module 6 comparison: payment pattern per order (simplified; association only) ==
+                          in_scope_orders
+pattern                                  
+credit card only                    72872
+boleto only                         19424
+credit card + voucher                2204
+voucher only                         1527
+debit card only                      1486
+other mix                               1
+no non-zero payment rows                1
+pattern            boleto only  credit card + voucher  credit card only  debit card only  no non-zero payment rows  other mix  voucher only  cc_avg_inst  cc_2plus_pct
+segment                                                                                                                                                               
+Champions                17.85                   2.95             75.22             1.73                       0.0       0.00          2.25         3.76         66.82
+Loyal Customers          16.77                   3.40             75.46             0.61                       0.0       0.00          3.77         4.13         73.91
+At Risk                  20.05                   3.34             72.60             0.84                       0.0       0.00          3.17         4.07         74.68
+New Customers            18.47                   1.94             74.66             3.57                       0.0       0.00          1.35         3.40         66.06
+Promising                18.57                   1.92             77.11             1.03                       0.0       0.01          1.37         3.34         65.06
+About to Sleep           20.55                   2.11             74.53             1.28                       0.0       0.00          1.53         3.29         64.50
+Lapsed High-Value        17.00                   2.35             79.65             0.46                       0.0       0.00          0.54         5.95         89.11
+Hibernating              22.19                   2.61             72.25             1.03                       0.0       0.00          1.92         3.24         67.36
+(% of each segment's orders. Zero-value payments excluded, as in DQ-16. Module 6 has the full analysis.)
+
+== 10. Module 5 comparison: backtest (scored at 2018-02-22, return on a new occasion in the next 180 days) ==
+Customers at snapshot: 55,130 | returned: 655 (1.19%)
+R score ranges at the snapshot:
+         customers    pct  recency_min  recency_max
+r_score                                            
+5            11087  20.11            0           47
+4            10973  19.90           48           96
+3            11049  20.04           97          173
+2            10979  19.91          174          265
+1            11042  20.03          266          536
+                   customers  returned  return_pct  ci_low  ci_high  avg_window_rev
+segment                                                                            
+Champions                471        29        6.16    4.32     8.70            9.65
+Loyal Customers          233        17        7.30    4.60    11.37           12.03
+At Risk                  268         8        2.99    1.52     5.78            3.79
+New Customers          10843       172        1.59    1.37     1.84            1.96
+Promising              10746       105        0.98    0.81     1.18            1.35
+About to Sleep         10816       119        1.10    0.92     1.31            1.22
+Lapsed High-Value       4307        36        0.84    0.60     1.15            1.35
+Hibernating            17446       169        0.97    0.83     1.13            1.40
+ALL                    55130       655        1.19    1.10     1.28            1.59
+Segments by return rate: Loyal Customers > Champions > At Risk > New Customers > About to Sleep > Promising > Hibernating > Lapsed High-Value
+(Module 5 counts from each customer's first purchase, so rates are not directly comparable.)
+
+== 11. Validation: missing values, duplicates, score ranges ==
+                         missing  allowed
+orders                         0    False
+occasions                      0    False
+first_purchase                 0    False
+last_purchase                  0    False
+recency                        0    False
+tenure                         0    False
+monetary                       0    False
+r_score                        0    False
+f_score                        0    False
+m_score                        0    False
+segment                        0    False
+state                          0    False
+last_order_id                  0    False
+last_order_status              0    False
+last_order_late             1662     True
+last_order_review_score      702     True
+(last_order_late is blank when the last order was not delivered with dates; review blank when none.)
+-- R score ranges (main scope)
+         customers    pct  recency_min  recency_max
+r_score                                            
+5            18875  20.01            0           89
+4            18772  19.90           90          170
+3            19010  20.15          171          261
+2            18844  19.98          262          376
+1            18825  19.96          377          716
+-- M score ranges (main scope)
+         customers    pct  monetary_min  monetary_max
+m_score                                              
+5            18816  19.95        179.91      13440.00
+4            18860  19.99        109.95        179.90
+3            19093  20.24         69.90        109.90
+2            18990  20.13         39.90         69.89
+1            18567  19.68          0.85         39.89
+-- F score counts
+         customers
+f_score           
+1            92310
+2             1865
+3              121
+4               17
+5               13
+
+== 12. Customer-level output ==
+Written: data/processed/rfm_customers.csv (94,326 rows, 19 columns)
+
+== KEY RESULTS ==
+  Repeat bridge: 2,040 (Module 5 R1) - 23 second occasion after cutoff - 1 no-item occasion = 2,016 (RFM F>=2); 22 of the 24 stay in scope as one-time customers
+  Pre-2017 bridge: 283 - 3 dropped + 0 gained = 280
+  Champions           1,063 customers (1.1%) | 2.2% revenue | median recency 81 d | median spend 198.90
+  Loyal Customers       387 customers (0.4%) | 0.8% revenue | median recency 217 d | median spend 203.90
+  At Risk               566 customers (0.6%) | 1.1% revenue | median recency 343 d | median spend 189.80
+  New Customers      18,299 customers (19.4%) | 19.2% revenue | median recency 36 d | median spend 88.50
+  Promising          18,285 customers (19.4%) | 19.4% revenue | median recency 128 d | median spend 89.90
+  About to Sleep     18,623 customers (19.7%) | 18.3% revenue | median recency 213 d | median spend 87.85
+  Lapsed High-Value   7,266 customers (7.7%) | 22.3% revenue | median recency 378 d | median spend 285.50
+  Hibernating        29,837 customers (31.6%) | 16.8% revenue | median recency 377 d | median spend 66.20
+  Delivered-only: 92,702 customers, 99.6% keep the same segment
+  Backtest return rate order: Loyal Customers 7.3% > Champions 6.2% > At Risk 3.0% > New Customers 1.6% > About to Sleep 1.1% > Promising 1.0% > Hibernating 1.0% > Lapsed High-Value 0.8%
+
+== CHECKS ==
+  PASS  importing rfm_profile left module8_rfm_profile.txt unchanged
+  PASS  revenue orders: one row per order_id
+  PASS  in-scope orders = 97,515 (Module 8.0)
+  PASS  in-scope customers = 94,326 (Module 8.0)
+  PASS  in-scope item revenue = 13,418,106.05 (Module 8.0)
+  PASS  in-scope occasions = 96,554 (Module 8.0)
+  PASS  revenue orders without items = 8
+  PASS  every in-scope order has order_items rows
+  PASS  items_total = SUM(order_items.price) for every in-scope order
+  PASS  revenue: SUM(order_items.price) over in-scope orders = customer monetary total
+  PASS  no-item orders have no order_items rows
+  PASS  all-data repeat customers = 2,040 (Module 5 R1 1day)
+  PASS  RFM-scope repeat customers = 2,016 (Module 8.0)
+  PASS  no customer gains repeat status when orders are removed
+  PASS  repeat bridge adds up
+  PASS  bridge explains the full gap of 24
+  PASS  pre-2017-only customers, all revenue orders = 283
+  PASS  pre-2017-only customers, RFM scope = 280 (Module 8.0)
+  PASS  pre-2017 bridge adds up
+  PASS  every dropped pre-2017 customer is outside the RFM scope
+  PASS  provisional Lapsed High-Value (F1, R1-2, M4-5) = 14,123 (Module 8.0)
+  PASS  provisional Hibernating (F1, R1-2, M1-3) = 22,980 (Module 8.0)
+  PASS  every customer assigned a segment
+  PASS  every customer meets exactly one rule
+  PASS  segment label matches its rule
+  PASS  segment totals = customers
+  PASS  Champions = 1,063 (Module 8.0)
+  PASS  Loyal Customers = 387 (Module 8.0)
+  PASS  At Risk = 566 (Module 8.0)
+  PASS  New Customers = 18,299 (Module 8.0)
+  PASS  Promising = 18,285 (Module 8.0)
+  PASS  About to Sleep = 18,623 (Module 8.0)
+  PASS  Lapsed High-Value + Hibernating = Module 8.0 total
+  PASS  Lapsed High-Value = provisional minus moved M4
+  PASS  segment revenue adds up to in-scope item revenue
+  PASS  top 20% of customers = 56.7% of revenue (Module 8.0)
+  PASS  delivered-only customers are a subset of main scope
+  PASS  delivered-only occasions <= main occasions
+  PASS  delivered-only spend <= main spend
+  PASS  delivered-only: every customer one segment
+  PASS  movement table adds up to main customers
+  PASS  orders table attributes: one row per order
+  PASS  one last order per customer
+  PASS  last order date = last purchase
+  PASS  latest reviews: at most one per order (max used otherwise)
+  PASS  every customer has a state
+  PASS  every in-scope order has exactly one payment pattern
+  PASS  backtest window = 180 days
+  PASS  backtest history ends at the snapshot
+  PASS  backtest customers all in RFM scope
+  PASS  occasions never decrease from snapshot to cutoff
+  PASS  backtest segment counts add up
+  PASS  no missing values in required customer columns
+  PASS  no duplicate customers
+  PASS  r_score within 1-5
+  PASS  f_score within 1-5
+  PASS  m_score within 1-5
+  PASS  all five R and M scores used
+  PASS  f_score = min(occasions, 5)
+  PASS  1 <= occasions <= orders
+  PASS  recency >= 0 and tenure >= recency
+  PASS  monetary > 0
+  PASS  R score never decreases as recency shortens
+  PASS  M score never decreases as spend rises
+  PASS  orders: customer total = in-scope orders
+  PASS  data/processed/rfm_customers.csv is ignored by Git and not tracked
+  PASS  CSV rows = customers
+  PASS  CSV: no duplicate customers
+  PASS  CSV: no missing values in required columns
+  PASS  CSV: monetary sum = in-scope item revenue
+  PASS  CSV: segment counts match
+  PASS  CSV: scores within 1-5
+  PASS  module8_rfm_profile.txt unchanged at end of run
+
+73 of 73 checks passed.
+OVERALL: ALL CHECKS PASSED
